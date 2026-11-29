@@ -16,7 +16,9 @@ import { DEFINITIONS } from '../graph/definitions';
 import { createModule, removeModule } from '../graph/PatchGraph';
 import type { ModuleState, ModuleType } from '../graph/types';
 import { download, downloadPatch, parsePatch } from '../state/PatchStorage';
-import { emptyPatch, PRESETS } from '../state/presets';
+import { emptyPatch } from '../state/presets';
+import { PLAYABLE_PRESETS as PRESETS, PRESET_GROUPS } from '../state/presetLibrary';
+import {FEATURED_PRESETS} from '../state/featuredPresets';
 import {readVisualMode,saveVisualMode} from '../visual/SignalMotion';
 import { PixelRenderer } from '../visual/PixelRenderer';
 import { Workspace } from '../ui/Workspace';
@@ -121,7 +123,12 @@ export class AppController {
     const tempoLabel=element('label','tempo-control');this.tempo.type='number';this.tempo.inputMode='numeric';this.tempo.min='20';this.tempo.max='300';this.tempo.step='1';this.tempo.setAttribute('aria-label','Tempo in BPM');this.tempo.addEventListener('change',()=>{this.store.patch.bpm=Math.min(300,Math.max(20,Number(this.tempo.value)||76));this.tempo.value=String(this.store.patch.bpm);this.store.changed('parameters');});tempoLabel.append(this.tempo,element('span','','bpm'));
     const master=element('label','master-control');this.volume.type='range';this.volume.min='0';this.volume.max='1';this.volume.step='.001';this.volume.setAttribute('aria-label','Master volume');this.volume.addEventListener('input',()=>{this.store.patch.master=Number(this.volume.value);this.store.changed('parameters');});master.append(element('span','','vol'),this.volume,this.meter);
     this.preset.setAttribute('aria-label','Preset');const custom=element('option','','Patch');custom.value='custom';this.preset.append(custom);
-    PRESETS.forEach(preset=>{const option=element('option','',preset.name.toLowerCase());option.value=preset.id;option.title=preset.description;this.preset.append(option);});this.preset.addEventListener('change',()=>{const preset=PRESETS.find(p=>p.id===this.preset.value);if(this.preset.value!=='custom'&&preset)this.store.replace(preset.create());});
+    for(const group of PRESET_GROUPS){
+      const options=element('optgroup');options.label=group.name;
+      for(const preset of group.presets){const option=element('option','',preset.name.toLowerCase());option.value=preset.id;option.title=preset.description;options.append(option);}
+      this.preset.append(options);
+    }
+    this.preset.addEventListener('change',()=>{const preset=PRESETS.find(p=>p.id===this.preset.value);if(this.preset.value!=='custom'&&preset){this.store.replace(preset.create());if(FEATURED_PRESETS.some(p=>p.id===preset.id))this.notify(preset.description,false,7000);}});
     header.append(this.runButton,tempoLabel,master,this.preset,this.recButton,this.addButton,this.menuButton);
     this.library.setAttribute('aria-label','Module library');const libraryTop=element('div','panel-top');libraryTop.append(element('span','','Add a module'),button('×','Close module library',()=>this.closePanels()));this.library.append(libraryTop);
     for(const group of MODULE_GROUPS){const section=element('section','library-section'),title=element('h3','library-heading',group.name),grid=element('div','module-grid');section.setAttribute('aria-label',group.name);
@@ -147,7 +154,7 @@ export class AppController {
   }
   private togglePanel(panel:'library'|'menu'){const className=panel==='library'?'library-visible':'menu-visible',open=!this.root.classList.contains(className);this.closePanels();if(open)this.root.classList.add(className);this.addButton.setAttribute('aria-expanded',String(open&&panel==='library'));this.menuButton.setAttribute('aria-expanded',String(open&&panel==='menu'));}
   private closePanels(){this.root.classList.remove('library-visible','menu-visible','editor-visible','snapshots-visible','help-visible');this.addButton.setAttribute('aria-expanded','false');this.menuButton.setAttribute('aria-expanded','false');}
-  private refreshProject(){this.tempo.value=String(this.store.patch.bpm);this.volume.value=String(this.store.patch.master);const preset=PRESETS.find(p=>p.name===this.store.patch.name);this.preset.value=preset?.id??'custom';}
+  private refreshProject(){this.tempo.value=String(this.store.patch.bpm);this.volume.value=String(this.store.patch.master);const preset=PRESETS.find(p=>p.name===this.store.patch.name);this.preset.value=preset?.id??'custom';this.preset.title=preset?.description??'Select a starting patch';}
   private parameter(module:ModuleState,id:string,value:number){module.params[id]=value;this.store.changed('parameters');this.editor.refresh(module);}
   private addModule(type:ModuleType){
     if(this.store.patch.modules.length>=48){this.notify('This patch has reached the 48 module limit.',true);return;}
