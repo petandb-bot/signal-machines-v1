@@ -54,9 +54,9 @@ describe('social machines: acquired timing and contour',()=>{
    }
   }expect(found).toBe(true);
  });
- const index=JSON.parse(readFileSync('public/presets/social-machines/index.json','utf8')) as Array<{file:string;outputs:number}>;
+ const index=JSON.parse(readFileSync('presets/research/social-machines/index.json','utf8')) as Array<{file:string;outputs:number}>;
  it.each(index)('$file parses, acquires a habit and renders all independent stems',entry=>{
-  const rate=24000,p=parsePatch(readFileSync('public/presets/social-machines/'+entry.file,'utf8')),g=new DSPGraph(rate);
+  const rate=24000,p=parsePatch(readFileSync('presets/research/social-machines/'+entry.file,'utf8')),g=new DSPGraph(rate);
   if(p.modules.some(m=>m.type==='FOUND'||m.type==='CUTS'))g.setFoundAssets([builtinFound('glass'),builtinFound('wire')]);
   g.setPatch(p);const ids=p.modules.filter(m=>m.type==='OUTPUT').map(m=>m.id);expect(ids).toHaveLength(entry.outputs);g.activateStemTaps(ids);
   const l=new Float32Array(128),r=new Float32Array(128),energy=ids.map(()=>0);let acquired=false;

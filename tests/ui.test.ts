@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('p5',()=>({default:class{}})); // Pixel rendering needs a real browser; DOM interactions are tested here.
 import {readFileSync} from 'node:fs';
 import {version} from '../package.json';
-import {metalDrift,PRESETS,PLAYABLE_PRESETS,splitOrbits} from '../src/state/presets';
+import {metalDrift,PLAYABLE_PRESETS,splitOrbits} from '../src/state/presets';
 import { AppController } from '../src/app/AppController';
 import { connect } from '../src/graph/PatchGraph';
 vi.stubGlobal('ResizeObserver',class{observe(){}disconnect(){}});

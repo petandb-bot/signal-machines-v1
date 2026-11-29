@@ -19,3 +19,11 @@ public/listening/presets/v021/
 
 public/listening/twenty.html
 public/listening/presets/twenty/
+
+# Generated preset downloads (authoring sources are under presets/)
+public/presets/featured/
+public/presets/secret-mechanisms/
+public/presets/secret-time/
+public/presets/selective-memory/
+public/presets/social-machines/
+public/presets/index.json

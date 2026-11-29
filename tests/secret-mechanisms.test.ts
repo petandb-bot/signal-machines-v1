@@ -43,9 +43,9 @@ describe('bounded, seeded secret mechanisms',()=>{
     for(let i=0;i<160;i++){for(const x of [a,b]){x.inputL[2]=1;x.process(100+i*2);}expect(a.outputL).toEqual(b.outputL);expect(Math.abs(a.outputL[0])).toBeLessThanOrEqual(1);changed||=a.outputL[0]!==0;events+=a.outputL[1];for(const x of [a,b]){x.inputL[2]=0;x.process(101+i*2);}}
     expect(changed).toBe(true);expect(events).toBeGreaterThan(0);expect(events).toBeLessThan(160);
   });
-  const index=JSON.parse(readFileSync('public/presets/secret-mechanisms/index.json','utf8')) as Array<{file:string;outputs:number}>;
+  const index=JSON.parse(readFileSync('presets/research/secret-mechanisms/index.json','utf8')) as Array<{file:string;outputs:number}>;
   it.each(index)('$file parses and produces finite, independent stems',entry=>{
-    const patch=parsePatch(readFileSync('public/presets/secret-mechanisms/'+entry.file,'utf8')),g=new DSPGraph(rate);
+    const patch=parsePatch(readFileSync('presets/research/secret-mechanisms/'+entry.file,'utf8')),g=new DSPGraph(rate);
     if(patch.modules.some(m=>m.type==='CUTS'))g.setFoundAssets([builtinFound('glass')]);
     g.setPatch(patch);const ids=patch.modules.filter(m=>m.type==='OUTPUT').map(m=>m.id);expect(ids).toHaveLength(entry.outputs);g.activateStemTaps(ids);
     const energy=ids.map(()=>0),l=new Float32Array(128),r=new Float32Array(128);
