@@ -18,7 +18,17 @@ export function drawModule(g:p5.Graphics,type:ModuleType,t?:ModuleTelemetry,live
   g.fill(INK.frame);
   for(let x=4;x<4+Math.round((W-8)*motion.activity);x+=4){point(g,x,2);point(g,W-5-x,H-3);}
   g.push();g.translate(motion.dx,motion.dy);g.fill(color);
-  if(type==='PRIVATE COLLECTION'){
+  if(type==='CONTAGION'){
+    const strength=clamp(t.a,0,1),dose=clamp(t.b,0,1),stage=clamp(t.phase,0,1),trace=t.bands??[];
+    for(let i=0;i<4;i++){
+      const x=12+i*22,h=5+Math.round(clamp(trace[i]??0,0,1)*19);
+      g.fill(color);g.rect(x,32-h,7,h);
+      g.fill(INK.purple);for(let y=37;y<51;y+=4)point(g,x+3,y);
+      g.fill(i/4<strength?color:INK.green);g.rect(x,53,7,6+Math.round(strength*9));
+    }
+    g.fill(INK.cyan);g.rect(8,72,Math.round(dose*87),2);
+    g.fill(color);point(g,8+Math.round(stage*87),67,3);
+  }else if(type==='PRIVATE COLLECTION'){
     const weights=t.bands??[];
     for(let i=0;i<8;i++){
       const x=8+i%4*23,y=13+Math.floor(i/4)*25,w=clamp(weights[i]??0,0,1);

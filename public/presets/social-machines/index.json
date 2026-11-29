@@ -1,0 +1,23 @@
+[
+  {
+    "file": "01-a-habit-borrowed.json",
+    "name": "A HABIT BORROWED",
+    "description": "A faster melody temporarily lends its rhythm and contour to a slower instrument.",
+    "modules": 8,
+    "outputs": 2
+  },
+  {
+    "file": "02-rumor-passed-through-rooms.json",
+    "name": "RUMOR PASSED THROUGH ROOMS",
+    "description": "A rhythm crosses two independent hosts, acquiring a different persistence at each stage.",
+    "modules": 12,
+    "outputs": 3
+  },
+  {
+    "file": "03-the-room-remembers-our-steps.json",
+    "name": "THE ROOM REMEMBERS OUR STEPS",
+    "description": "A melodic voice lends its timing to a sample player, whose region changes follow the borrowed contour.",
+    "modules": 12,
+    "outputs": 3
+  }
+]

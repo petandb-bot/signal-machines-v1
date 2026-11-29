@@ -6,7 +6,7 @@ A tiny modular playground for sound, chance and happy accidents.
 
 Connect little machines. Make strange sounds. See what happens.
 
-79 modules, 20 curated starting patches, snapshots and stereo WAV / AIFF recording. FOUND/CUTS and LOOP import WAV, PCM AIFF and browser-decodable audio including MP3 and M4A. OUTPUT offers an optional CLEAN 5 Hz DC filter; CLASSIC remains the unchanged default. Runs in your browser. No account or backend needed.
+80 modules, 20 curated starting patches, snapshots and stereo WAV / AIFF recording. FOUND/CUTS and LOOP import WAV, PCM AIFF and browser-decodable audio including MP3 and M4A. OUTPUT offers an optional CLEAN 5 Hz DC filter; CLASSIC remains the unchanged default. Runs in your browser. No account or backend needed.
 
 An old-computer face for a living sound circuit: green text, small pixel windows and a handful of signal colors.
 
@@ -163,3 +163,7 @@ ABSENCE learns expected event spacing and reacts to a missing event, with a boun
 ## Selective Memory
 
 PRIVATE COLLECTION is a fixed eight-slot associative CV memory. On TRIG it recalls an older VALUE by similarity to KEY, then considers collecting the new association. It is not a sample recorder; the recalled value can control a sampler or any other CV input. RESET clears runtime associations. AFTERTHOUGHT gains KEEP (two protected slots), INDIFFERENCE gains CADENCE (relative intervals and direction), and MISUNDERSTANDING gains FIXATION (temporary refusal to learn while recalling a complete phrase). ORIGINAL remains the default; existing ports and JSON are unchanged. Reset or reload to start a fresh experience when changing behavior. Three optional multi-output studies live in [`public/presets/selective-memory`](public/presets/selective-memory/). No existing audio DSP, preset gain, or recording changes.
+
+## Social Machines
+
+CONTAGION borrows a donor's recent four inter-event intervals and signed CV changes. After enough exposure, a host temporarily uses a snapshot of that timing and contour; the donor can disappear without interrupting the acquired habit. Recovery resumes host events and imposes a seeded refractory period, requiring fresh exposure. EXPOSURE zero returns the host stream; RESET clears the history. TRACE reports the remaining influence. The module uses fixed storage, no audio buffers, no new feedback exceptions. Three multi-output studies are in [`public/presets/social-machines`](public/presets/social-machines/). Existing source/effect DSP, presets and recording are unchanged.
