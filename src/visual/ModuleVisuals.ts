@@ -18,7 +18,35 @@ export function drawModule(g:p5.Graphics,type:ModuleType,t?:ModuleTelemetry,live
   g.fill(INK.frame);
   for(let x=4;x<4+Math.round((W-8)*motion.activity);x+=4){point(g,x,2);point(g,W-5-x,H-3);}
   g.push();g.translate(motion.dx,motion.dy);g.fill(color);
-  if(type==='WALLS'){
+  if(type==='AFTERTHOUGHT'){
+    // Traces remain visible only as an incomplete image of memory.
+    const traces=t.bands??[];
+    for(let i=0;i<8;i++){
+      const x=10+i*11,weight=clamp(traces[i]??0,0,1);
+      g.fill(weight>.08?color:INK.green);
+      for(let k=0;k<2+Math.round(weight*12);k++)point(g,x,65-k*4,2);
+    }
+    g.fill(color);wave(g,t,29,20,18,2);
+    g.fill(INK.cyan);point(g,8+clamp(t.phase,0,1)*87,73,3);
+  }else if(type==='INDIFFERENCE'){
+    const familiarity=t.bands??[];
+    for(let i=0;i<8;i++){
+      const x=8+i*12,f=clamp(familiarity[i]??0,0,1);
+      g.fill(INK.amber);g.rect(x,64-Math.round(f*36),5,2+Math.round(f*36));
+      g.fill(color);point(g,x,65-Math.round(clamp(t.a,0,1)*42),2);
+    }
+    g.fill(color);wave(g,t,19,14,13,2);
+    g.fill(INK.cyan);g.rect(8,73,Math.round(clamp(t.envelope,0,1)*87),2);
+  }else if(type==='MISUNDERSTANDING'){
+    const notes=t.bands??[];
+    for(let i=0;i<8;i++){
+      const x=8+i*12,y=37-clamp(notes[i]??0,-1,1)*21;
+      g.fill(INK.purple);point(g,x,y,3);
+      g.fill(color);point(g,x,37-clamp(sample(t,i*8),-1,1)*23,2);
+    }
+    g.fill(color);wave(g,t,66,12,9,2);
+    g.fill(INK.amber);point(g,8+clamp(t.phase,0,1)*87,9,3);
+  }else if(type==='WALLS'){
     const positions=t.curve??[],levels=t.bands??[];g.fill(INK.cyan);point(g,11,38,4);
     for(let i=0;i<8;i++){const x=27+clamp(positions[i]??.2,0,1)*66,y=13+(i%4)*16,hot=clamp((levels[i]??0)*35,0,1);g.fill(i<4?INK.cyan:INK.blue);g.rect(x,y-5,2,11);g.fill(color);point(g,x-2, y-1,2+Math.round(hot*3));if(hot>.02){g.fill(color);for(let k=1;k<9;k++)point(g,13+(x-13)*k/9,39+(y-39)*k/9,1);}}
     g.fill(color);wave(g,t,76,25,3,2);

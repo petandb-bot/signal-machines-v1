@@ -1,0 +1,340 @@
+{
+  "version": 1,
+  "layout": 2,
+  "name": "THE THINGS WE FORGOT",
+  "bpm": 74,
+  "master": 0.78,
+  "seed": 2026112901,
+  "modules": [
+    {
+      "id": "p",
+      "type": "PHRASE",
+      "x": 16,
+      "y": 16,
+      "seed": 2026112901,
+      "character": "METAL",
+      "params": {
+        "rate": 0.5,
+        "variation": 0
+      },
+      "mode": "16",
+      "phrase": {
+        "steps": [
+          {
+            "pitch": 0,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 3,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 7,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 9,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 7,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 5,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 3,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 2,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": -2,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 3,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 5,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 7,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 10,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 7,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 2,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "memory",
+      "type": "AFTERTHOUGHT",
+      "x": 192,
+      "y": 192,
+      "seed": 2026120820,
+      "character": "METAL",
+      "params": {
+        "retention": 0.73,
+        "distance": 0.32
+      }
+    },
+    {
+      "id": "lead",
+      "type": "OPERATOR",
+      "x": 192,
+      "y": 16,
+      "seed": 2026128739,
+      "character": "METAL",
+      "params": {
+        "tune": 0.52,
+        "depth": 0.18
+      }
+    },
+    {
+      "id": "gate",
+      "type": "LPG",
+      "x": 368,
+      "y": 16,
+      "seed": 2026136658,
+      "character": "METAL",
+      "params": {
+        "bite": 0.64,
+        "decay": 0.76
+      }
+    },
+    {
+      "id": "out1",
+      "type": "OUTPUT",
+      "x": 544,
+      "y": 16,
+      "seed": 2026144577,
+      "character": "METAL",
+      "params": {
+        "level": 0.92
+      }
+    },
+    {
+      "id": "reply",
+      "type": "OPERATOR",
+      "x": 368,
+      "y": 192,
+      "seed": 2026152496,
+      "character": "METAL",
+      "params": {
+        "tune": 0.77,
+        "depth": 0.36
+      }
+    },
+    {
+      "id": "reply-gate",
+      "type": "LPG",
+      "x": 544,
+      "y": 192,
+      "seed": 2026160415,
+      "character": "METAL",
+      "params": {
+        "bite": 0.5,
+        "decay": 0.85
+      }
+    },
+    {
+      "id": "level",
+      "type": "LEVEL",
+      "x": 720,
+      "y": 192,
+      "seed": 2026168334,
+      "character": "METAL",
+      "params": {
+        "boost": 0.51,
+        "comp": 0
+      }
+    },
+    {
+      "id": "out2",
+      "type": "OUTPUT",
+      "x": 896,
+      "y": 192,
+      "seed": 2026176253,
+      "character": "METAL",
+      "params": {
+        "level": 0.87
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "wire-1",
+      "from": {
+        "module": "p",
+        "port": "pitch"
+      },
+      "to": {
+        "module": "lead",
+        "port": "pitch"
+      }
+    },
+    {
+      "id": "wire-2",
+      "from": {
+        "module": "p",
+        "port": "gate"
+      },
+      "to": {
+        "module": "gate",
+        "port": "strike"
+      }
+    },
+    {
+      "id": "wire-3",
+      "from": {
+        "module": "lead",
+        "port": "audio"
+      },
+      "to": {
+        "module": "gate",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-4",
+      "from": {
+        "module": "gate",
+        "port": "audio"
+      },
+      "to": {
+        "module": "out1",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-5",
+      "from": {
+        "module": "p",
+        "port": "pitch"
+      },
+      "to": {
+        "module": "memory",
+        "port": "cv"
+      }
+    },
+    {
+      "id": "wire-6",
+      "from": {
+        "module": "p",
+        "port": "gate"
+      },
+      "to": {
+        "module": "memory",
+        "port": "trigger"
+      }
+    },
+    {
+      "id": "wire-7",
+      "from": {
+        "module": "memory",
+        "port": "value"
+      },
+      "to": {
+        "module": "reply",
+        "port": "pitch"
+      }
+    },
+    {
+      "id": "wire-8",
+      "from": {
+        "module": "memory",
+        "port": "event"
+      },
+      "to": {
+        "module": "reply-gate",
+        "port": "strike"
+      }
+    },
+    {
+      "id": "wire-9",
+      "from": {
+        "module": "reply",
+        "port": "audio"
+      },
+      "to": {
+        "module": "reply-gate",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-10",
+      "from": {
+        "module": "reply-gate",
+        "port": "audio"
+      },
+      "to": {
+        "module": "level",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-11",
+      "from": {
+        "module": "level",
+        "port": "audio"
+      },
+      "to": {
+        "module": "out2",
+        "port": "audio"
+      }
+    }
+  ]
+}

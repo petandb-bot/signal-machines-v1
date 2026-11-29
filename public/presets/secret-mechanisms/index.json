@@ -1,0 +1,34 @@
+[
+  {
+    "id": "01-the-things-we-forgot",
+    "file": "01-the-things-we-forgot.json",
+    "name": "THE THINGS WE FORGOT",
+    "description": "A written melody and its delayed selective recollection.",
+    "modules": 9,
+    "outputs": 2
+  },
+  {
+    "id": "02-the-machine-looks-away",
+    "file": "02-the-machine-looks-away.json",
+    "name": "THE MACHINE LOOKS AWAY",
+    "description": "Repeated notes lose their attraction; changed stimuli reopen an electronic voice.",
+    "modules": 8,
+    "outputs": 2
+  },
+  {
+    "id": "03-a-conversation-nobody-remembers",
+    "file": "03-a-conversation-nobody-remembers.json",
+    "name": "A CONVERSATION NOBODY REMEMBERS",
+    "description": "Two clocks let an imperfect listener reinterpret a slowly evolving phrase.",
+    "modules": 10,
+    "outputs": 2
+  },
+  {
+    "id": "04-a-private-weather",
+    "file": "04-a-private-weather.json",
+    "name": "A PRIVATE WEATHER",
+    "description": "A moving electronic melody, a selective memory and a synthetic GLASS sample in three independent stems.",
+    "modules": 13,
+    "outputs": 3
+  }
+]

@@ -6,7 +6,7 @@ A tiny modular playground for sound, chance and happy accidents.
 
 Connect little machines. Make strange sounds. See what happens.
 
-73 modules, 20 curated starting patches, snapshots and stereo WAV / AIFF recording. FOUND/CUTS and LOOP import WAV, PCM AIFF and browser-decodable audio including MP3 and M4A. OUTPUT offers an optional CLEAN 5 Hz DC filter; CLASSIC remains the unchanged default. Runs in your browser. No account or backend needed.
+76 modules, 20 curated starting patches, snapshots and stereo WAV / AIFF recording. FOUND/CUTS and LOOP import WAV, PCM AIFF and browser-decodable audio including MP3 and M4A. OUTPUT offers an optional CLEAN 5 Hz DC filter; CLASSIC remains the unchanged default. Runs in your browser. No account or backend needed.
 
 An old-computer face for a living sound circuit: green text, small pixel windows and a handful of signal colors.
 
@@ -147,3 +147,9 @@ Ten more patches explore phase modulation, noise resonance, spectral memory, fuz
 ## Display efficiency
 
 Visuals are rendered only for intersecting canvases (including the expanded editor). The existing visual mode and pixel geometry are preserved. Unchanged display frames are reused, stopped playback redraws at a low rate, and hidden tabs skip visual drawing. Display telemetry is sent at 15 Hz (4 Hz while hidden), with detailed waves/particles only for visible modules; scalar cable state and LOOP status remain available. Numerical faults bypass display throttling. DSP equations, sample rate, seeds, preset data, recording and export are unchanged. Device-specific audio dropout improvements still require browser testing.
+
+## Secret Mechanisms
+
+Three small event-driven machines with two visible controls and a hidden, seeded personality: AFTERTHOUGHT (selective delayed CV memories), INDIFFERENCE (stimulus-specific habituation), MISUNDERSTANDING (imperfect phrase recall). Connect CV and trigger inputs; route their event outputs to a sound source or gate. RESET forgets the current experience. Their internal histories are runtime state, not additional JSON parameters. Reloading a patch restarts the experience. Existing DSP and curated patches are unchanged.
+
+Four optional multi-output JSON studies are in [`public/presets/secret-mechanisms`](public/presets/secret-mechanisms/). Load them from the patch menu; they do not replace the curated collection. The last study uses a built-in synthetic GLASS sample.

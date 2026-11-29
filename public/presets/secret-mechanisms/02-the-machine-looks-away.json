@@ -1,0 +1,317 @@
+{
+  "version": 1,
+  "layout": 2,
+  "name": "THE MACHINE LOOKS AWAY",
+  "bpm": 96,
+  "master": 0.78,
+  "seed": 2026112902,
+  "modules": [
+    {
+      "id": "p",
+      "type": "PHRASE",
+      "x": 16,
+      "y": 16,
+      "seed": 2026112902,
+      "character": "METAL",
+      "params": {
+        "rate": 0.6666666666666666,
+        "variation": 0
+      },
+      "mode": "16",
+      "phrase": {
+        "steps": [
+          {
+            "pitch": 0,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 7,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 7,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 7,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 7,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 3,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 3,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "indifferent",
+      "type": "INDIFFERENCE",
+      "x": 192,
+      "y": 192,
+      "seed": 2026120821,
+      "character": "METAL",
+      "params": {
+        "patience": 0.48,
+        "sensitivity": 0.47
+      }
+    },
+    {
+      "id": "reference",
+      "type": "OPERATOR",
+      "x": 192,
+      "y": 16,
+      "seed": 2026128740,
+      "character": "METAL",
+      "params": {
+        "tune": 0.49,
+        "depth": 0.25
+      }
+    },
+    {
+      "id": "g1",
+      "type": "LPG",
+      "x": 368,
+      "y": 16,
+      "seed": 2026136659,
+      "character": "METAL",
+      "params": {
+        "bite": 0.55,
+        "decay": 0.48
+      }
+    },
+    {
+      "id": "o1",
+      "type": "OUTPUT",
+      "x": 544,
+      "y": 16,
+      "seed": 2026144578,
+      "character": "METAL",
+      "params": {
+        "level": 0.75
+      }
+    },
+    {
+      "id": "answer",
+      "type": "OPERATOR",
+      "x": 368,
+      "y": 192,
+      "seed": 2026152497,
+      "character": "METAL",
+      "params": {
+        "tune": 0.74,
+        "depth": 0.54
+      }
+    },
+    {
+      "id": "g2",
+      "type": "LPG",
+      "x": 544,
+      "y": 192,
+      "seed": 2026160416,
+      "character": "METAL",
+      "params": {
+        "bite": 0.75,
+        "decay": 0.74
+      }
+    },
+    {
+      "id": "o2",
+      "type": "OUTPUT",
+      "x": 720,
+      "y": 192,
+      "seed": 2026168335,
+      "character": "METAL",
+      "params": {
+        "level": 1
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "wire-1",
+      "from": {
+        "module": "p",
+        "port": "pitch"
+      },
+      "to": {
+        "module": "reference",
+        "port": "pitch"
+      }
+    },
+    {
+      "id": "wire-2",
+      "from": {
+        "module": "p",
+        "port": "gate"
+      },
+      "to": {
+        "module": "g1",
+        "port": "strike"
+      }
+    },
+    {
+      "id": "wire-3",
+      "from": {
+        "module": "reference",
+        "port": "audio"
+      },
+      "to": {
+        "module": "g1",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-4",
+      "from": {
+        "module": "g1",
+        "port": "audio"
+      },
+      "to": {
+        "module": "o1",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-5",
+      "from": {
+        "module": "p",
+        "port": "pitch"
+      },
+      "to": {
+        "module": "indifferent",
+        "port": "cv"
+      }
+    },
+    {
+      "id": "wire-6",
+      "from": {
+        "module": "p",
+        "port": "gate"
+      },
+      "to": {
+        "module": "indifferent",
+        "port": "trigger"
+      }
+    },
+    {
+      "id": "wire-7",
+      "from": {
+        "module": "p",
+        "port": "pitch"
+      },
+      "to": {
+        "module": "answer",
+        "port": "pitch"
+      }
+    },
+    {
+      "id": "wire-8",
+      "from": {
+        "module": "indifferent",
+        "port": "event"
+      },
+      "to": {
+        "module": "g2",
+        "port": "strike"
+      }
+    },
+    {
+      "id": "wire-9",
+      "from": {
+        "module": "answer",
+        "port": "audio"
+      },
+      "to": {
+        "module": "g2",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-10",
+      "from": {
+        "module": "g2",
+        "port": "audio"
+      },
+      "to": {
+        "module": "o2",
+        "port": "audio"
+      }
+    }
+  ]
+}

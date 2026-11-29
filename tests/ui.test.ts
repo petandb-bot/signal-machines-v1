@@ -86,8 +86,8 @@ describe('DOM patch interactions (not browser/audio integration)',()=>{
     expect(document.querySelector('#app')!.classList.contains('editor-visible')).toBe(false);
 
   });
-  it('exposes 73 grouped modules, twenty curated presets and no large title',()=>{
-    expect(document.querySelectorAll('.library-module')).toHaveLength(73);expect(document.querySelector('.brand-name')).toBeNull();expect(document.querySelectorAll('.preset-select option')).toHaveLength(21);
+  it('exposes 76 grouped modules, twenty curated presets and no large title',()=>{
+    expect(document.querySelectorAll('.library-module')).toHaveLength(76);expect(document.querySelector('.brand-name')).toBeNull();expect(document.querySelectorAll('.preset-select option')).toHaveLength(21);
     const selector=document.querySelector<HTMLSelectElement>('.preset-select')!;
     for(const entry of PRESETS){selector.value=entry.id;selector.dispatchEvent(new Event('change'));expect(app.store.patch).toEqual(entry.create());}
   });
@@ -189,7 +189,7 @@ describe('DOM patch interactions (not browser/audio integration)',()=>{
   });
 
   it('groups every library choice exactly once without adding search or favourites',()=>{
-    const sections=[...document.querySelectorAll('.library-section')];expect(sections.map(s=>s.querySelector('h3')!.textContent)).toEqual(['Sources','Clocks & patterns','Motion & control','Tone & damage','Space & memory','Routing & output']);const choices=[...document.querySelectorAll('.library-module')].map(b=>b.getAttribute('aria-label'));expect(new Set(choices).size).toBe(73);expect(document.querySelector('.library input')).toBeNull();expect(sections[3].querySelector('[aria-label="Add FUZZ module"]')).not.toBeNull();
+    const sections=[...document.querySelectorAll('.library-section')];expect(sections.map(s=>s.querySelector('h3')!.textContent)).toEqual(['Sources','Clocks & patterns','Motion & control','Tone & damage','Space & memory','Routing & output']);const choices=[...document.querySelectorAll('.library-module')].map(b=>b.getAttribute('aria-label'));expect(new Set(choices).size).toBe(76);expect(document.querySelector('.library input')).toBeNull();expect(sections[3].querySelector('[aria-label="Add FUZZ module"]')).not.toBeNull();
   });
   it('captures a TOUCH path, preserves it with bypass in a snapshot, cancels incomplete strokes and clears explicitly',()=>{
     document.querySelector<HTMLButtonElement>('[aria-label="Add FUZZ module"]')!.click();const fuzz=app.store.selectedModule!;document.querySelector<HTMLElement>(`.module-card[data-module="${fuzz}"]`)!.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));document.querySelector<HTMLButtonElement>('[aria-label="FUZZ bypass"]')!.click();expect(app.store.patch.modules.find(m=>m.id===fuzz)!.bypass).toBe(true);
@@ -287,7 +287,7 @@ describe('DOM patch interactions (not browser/audio integration)',()=>{
     document.querySelector<HTMLButtonElement>(`[aria-label="Add ${type} module"]`)!.click();const id=app.store.selectedModule!;
     document.querySelector<HTMLElement>(`.module-card[data-module="${id}"]`)!.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
     expect(document.querySelectorAll('.editor-controls input[type=range]')).toHaveLength(2);
-    const slider=document.querySelector<HTMLInputElement>(`.editor input[data-parameter="${parameter}"]`)!;slider.value='.73';slider.dispatchEvent(new Event('input',{bubbles:true}));
+    const slider=document.querySelector<HTMLInputElement>(`.editor input[data-parameter="${parameter}"]`)!;slider.value='.76';slider.dispatchEvent(new Event('input',{bubbles:true}));
     const saved=structuredClone(app.store.patch),snapshot=app.snapshots.storage.capture(saved,'New sound');
     document.querySelector<HTMLButtonElement>('[aria-label="Delete selected module and its cables"]')!.click();document.querySelector<HTMLButtonElement>('[aria-label="Confirm module removal"]')!.click();
     app.store.replace(app.snapshots.storage.recall(snapshot,app.store.patch));expect(app.store.patch).toEqual(saved);
