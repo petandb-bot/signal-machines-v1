@@ -143,3 +143,7 @@ OUTPUT has an optional CLEAN mode with sample-rate-invariant 5 Hz DC rejection. 
 Ten more patches explore phase modulation, noise resonance, spectral memory, fuzz, delayed events, swarms, digital fractures and signal consensus. The original ten stay unchanged. All68 sound machines keep their existing behavior.
 
 [New worlds, useful controls and verification](docs/twenty/README.md). LOOP stays available for hands-on recording; every other module appears in a ready-to-play patch. [Earlier musical architecture and references](docs/phase6/README.md).
+
+## Display efficiency
+
+Visuals are rendered only for intersecting canvases (including the expanded editor). The existing visual mode and pixel geometry are preserved. Unchanged display frames are reused, stopped playback redraws at a low rate, and hidden tabs skip visual drawing. Display telemetry is sent at 15 Hz (4 Hz while hidden), with detailed waves/particles only for visible modules; scalar cable state and LOOP status remain available. Numerical faults bypass display throttling. DSP equations, sample rate, seeds, preset data, recording and export are unchanged. Device-specific audio dropout improvements still require browser testing.

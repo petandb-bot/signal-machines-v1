@@ -15,13 +15,20 @@ class SignalMachinesProcessor extends AudioWorkletProcessor {
     this.graph.deactivateStemTaps();
   }
   private sinceTelemetry = 0;
+  private telemetryRate=15;private visibleIds?:ReadonlySet<string>;private reportedFaults=0;
   private failed = false;
   constructor() {
     super();
     this.port.onmessage = event => {
       try {
         const message = event.data;
-        if(message.type==='foundAssets')this.graph.setFoundAssets(message.assets,message.retain);
+        if(message.type==='visualTelemetry'){
+          const ids:unknown=message.ids;
+          if(Array.isArray(ids)&&ids.length<=48&&ids.every(id=>typeof id==='string'&&/^[a-zA-Z0-9_-]{1,80}$/.test(id))){
+            this.visibleIds=new Set<string>(ids);this.telemetryRate=message.hidden===true?4:15;
+          }
+        }
+        else if(message.type==='foundAssets')this.graph.setFoundAssets(message.assets,message.retain);
         else if(message.type==='recordStart'){
           if(this.capture.active||this.stemCaptures.size)throw Error('A recording is already active.');
           if(message.mode==='stems'){
@@ -41,7 +48,7 @@ class SignalMachinesProcessor extends AudioWorkletProcessor {
           const capture=message.trackId?this.stemCaptures.get(message.trackId):this.capture;
           capture?.recycle(message.id,message.left,message.right);
         }
-        else if (message.type === 'patch') { this.graph.setPatch(parsePatch(JSON.stringify(message.patch)), !!message.reset,!!message.preserveLoops); this.failed = false; }
+        else if (message.type === 'patch') { this.graph.setPatch(parsePatch(JSON.stringify(message.patch)), !!message.reset,!!message.preserveLoops); this.failed = false; if(message.reset)this.reportedFaults=0; }
         else if(message.type==='moduleAction'){this.graph.requestAction(message.id,message.action,message.payload,(result,error)=>this.port.postMessage({type:'actionResult',requestId:message.requestId,result,error}));}
         else if(message.type==='transportStop')this.graph.finishLoops();
         else if (message.type === 'parameters') this.graph.updateParameters(parsePatch(JSON.stringify(message.patch)));
@@ -64,7 +71,13 @@ class SignalMachinesProcessor extends AudioWorkletProcessor {
         }
       }
       this.sinceTelemetry += out[0].length;
-      if (this.sinceTelemetry >= sampleRate / 20) { this.sinceTelemetry %= sampleRate / 20; this.port.postMessage({type:'telemetry',data:this.graph.telemetry()}); }
+      // Report numerical faults immediately, even in a hidden tab. Display rate never gates audio.
+      if(this.graph.faults<this.reportedFaults)this.reportedFaults=this.graph.faults;
+      const interval=sampleRate/this.telemetryRate;
+      if(this.sinceTelemetry>=interval||this.graph.faults>this.reportedFaults){
+        this.sinceTelemetry%=interval;this.reportedFaults=this.graph.faults;
+        this.port.postMessage({type:'telemetry',data:this.graph.telemetry(this.visibleIds)});
+      }
     } catch (error) {
       for (const channel of out) channel.fill(0); this.failed = true;this.stopCaptures('The audio processor stopped. The captured audio was saved.');
       this.port.postMessage({type:'error',error:error instanceof Error ? error.message : 'DSP processing failed.'});

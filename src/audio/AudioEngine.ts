@@ -21,6 +21,11 @@ export class AudioEngine {
   private browserTake?:{recorder:MediaRecorder;done:Promise<RecordedAudio>;stopRequested:boolean};
   private recordTap?: MediaStreamAudioDestinationNode;
   private parameterTimer?: ReturnType<typeof setTimeout>; private pendingParameters?: Patch;
+  private visualTelemetry?:{type:'visualTelemetry';ids:string[];hidden:boolean};
+  setVisualTelemetry(ids:readonly string[],hidden:boolean){
+    const next={type:'visualTelemetry' as const,ids:[...ids],hidden};this.visualTelemetry=next;
+    this.node?.port.postMessage(next);
+  }
   running = false; recording = false;
   onTelemetry: (data: EngineTelemetry) => void = () => {};
   onError: (message: string) => void = () => {};
@@ -55,6 +60,7 @@ export class AudioEngine {
           }
           return;
         } if(event.data.type==='actionResult'){const request=this.requests.get(event.data.requestId);if(request){clearTimeout(request.timer);this.requests.delete(event.data.requestId);if(event.data.error)request.reject(new Error(event.data.error));else request.resolve(event.data.result);}return;}if (event.data.type === 'telemetry') this.onTelemetry(event.data.data); else if (event.data.type === 'error') { void this.stop(); this.onError(event.data.error); } };
+        if(this.visualTelemetry)this.node.port.postMessage(this.visualTelemetry);
         this.node.onprocessorerror = () => { this.rejectRequests('The audio processor stopped.');void this.stop(); this.onError('The audio processor stopped. Reload the page to restart the engine.'); };
         this.gain = context.createGain(); this.gain.gain.value = 0;
         this.node.connect(this.gain); this.gain.connect(context.destination);
