@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('p5',()=>({default:class{}})); // Pixel rendering needs a real browser; DOM interactions are tested here.
 import {readFileSync} from 'node:fs';
 import {version} from '../package.json';
-import {metalDrift,PRESETS,splitOrbits} from '../src/state/presets';
+import {metalDrift,PRESETS,PLAYABLE_PRESETS,splitOrbits} from '../src/state/presets';
 import { AppController } from '../src/app/AppController';
 import { connect } from '../src/graph/PatchGraph';
 vi.stubGlobal('ResizeObserver',class{observe(){}disconnect(){}});
@@ -86,10 +86,10 @@ describe('DOM patch interactions (not browser/audio integration)',()=>{
     expect(document.querySelector('#app')!.classList.contains('editor-visible')).toBe(false);
 
   });
-  it('exposes 80 grouped modules, twenty curated presets and no large title',()=>{
-    expect(document.querySelectorAll('.library-module')).toHaveLength(80);expect(document.querySelector('.brand-name')).toBeNull();expect(document.querySelectorAll('.preset-select option')).toHaveLength(21);
+  it('exposes 80 grouped modules, twenty preserved and eight featured presets',()=>{
+    expect(document.querySelectorAll('.library-module')).toHaveLength(80);expect(document.querySelector('.brand-name')).toBeNull();expect(document.querySelectorAll('.preset-select option')).toHaveLength(29);expect([...document.querySelectorAll('.preset-select optgroup')].map(g=>g.getAttribute('label'))).toEqual(['Start here','Memory & behavior','Rhythm & fracture','Samples & material','Tone & space']);
     const selector=document.querySelector<HTMLSelectElement>('.preset-select')!;
-    for(const entry of PRESETS){selector.value=entry.id;selector.dispatchEvent(new Event('change'));expect(app.store.patch).toEqual(entry.create());}
+    for(const entry of PLAYABLE_PRESETS){selector.value=entry.id;selector.dispatchEvent(new Event('change'));expect(app.store.patch).toEqual(entry.create());}
   });
   it('arranges chips without changing parameters, audio routes or seeds',()=>{
     const before=structuredClone(app.store.patch);document.querySelector<HTMLButtonElement>('[aria-label="Arrange modules compactly"]')!.click();expect(app.store.patch.connections).toEqual(before.connections);expect(app.store.patch.modules.map(m=>m.params)).toEqual(before.modules.map(m=>m.params));expect(app.store.patch.modules.map(m=>m.seed)).toEqual(before.modules.map(m=>m.seed));

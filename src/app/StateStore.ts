@@ -1,6 +1,6 @@
 import type { EngineTelemetry, Patch } from '../graph/types';
 import { loadLocal, saveLocal } from '../state/PatchStorage';
-import { startupPatch } from '../state/curatedPresets';
+import { startupPlayablePatch as startupPatch } from '../state/presetLibrary';
 export type ChangeType = 'routing' | 'parameters' | 'layout' | 'replace';
 export class StateStore {
   patch: Patch;

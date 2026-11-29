@@ -1,0 +1,360 @@
+{
+  "version": 1,
+  "layout": 2,
+  "name": "CUT / RETURN",
+  "bpm": 116,
+  "master": 0.72,
+  "seed": 2026112947,
+  "modules": [
+    {
+      "id": "phrase",
+      "type": "PHRASE",
+      "x": 16,
+      "y": 16,
+      "seed": 2026112947,
+      "character": "SOFT",
+      "params": {
+        "rate": 0.6666666666666666,
+        "variation": 0.07
+      },
+      "mode": "16",
+      "phrase": {
+        "steps": [
+          {
+            "pitch": 0,
+            "length": 0.94,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.94,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 7,
+            "length": 0.94,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": -5,
+            "length": 0.94,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.94,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 12,
+            "length": 0.94,
+            "velocity": 0.8,
+            "rest": true
+          },
+          {
+            "pitch": 7,
+            "length": 0.94,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 3,
+            "length": 0.94,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.94,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": -5,
+            "length": 0.94,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 7,
+            "length": 0.94,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.94,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 10,
+            "length": 0.94,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 7,
+            "length": 0.94,
+            "velocity": 0.8,
+            "rest": true
+          },
+          {
+            "pitch": 3,
+            "length": 0.94,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.94,
+            "velocity": 0.8,
+            "rest": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "chip",
+      "type": "CHIP",
+      "x": 192,
+      "y": 16,
+      "seed": 2026120866,
+      "character": "METAL",
+      "params": {
+        "tune": 0.5,
+        "character": 0.39
+      },
+      "mode": "PULSE"
+    },
+    {
+      "id": "clock",
+      "type": "PULSE",
+      "x": 16,
+      "y": 192,
+      "seed": 2026128785,
+      "character": "SOFT",
+      "params": {
+        "rate": 0.3333333333333333,
+        "irregular": 0.13
+      }
+    },
+    {
+      "id": "jump",
+      "type": "JUMP",
+      "x": 192,
+      "y": 192,
+      "seed": 2026136704,
+      "character": "SOFT",
+      "params": {
+        "depth": 0.88,
+        "edge": 0,
+        "chance": 1
+      },
+      "mode": "FLIP"
+    },
+    {
+      "id": "filter",
+      "type": "FILTER",
+      "x": 368,
+      "y": 16,
+      "seed": 2026144623,
+      "character": "SOFT",
+      "params": {
+        "cutoff": 0.53,
+        "resonance": 0.43
+      },
+      "mode": "LOW"
+    },
+    {
+      "id": "reverse",
+      "type": "REVERSE",
+      "x": 544,
+      "y": 16,
+      "seed": 2026152542,
+      "character": "SOFT",
+      "params": {
+        "span": 0.43,
+        "speed": 0.5,
+        "mix": 0.82,
+        "edge": 0.43
+      },
+      "mode": "GATE"
+    },
+    {
+      "id": "out1",
+      "type": "OUTPUT",
+      "x": 720,
+      "y": 16,
+      "seed": 2026160461,
+      "character": "SOFT",
+      "params": {
+        "level": 0.84
+      }
+    },
+    {
+      "id": "cuts",
+      "type": "CUTS",
+      "x": 544,
+      "y": 192,
+      "seed": 2026168380,
+      "character": "ROUGH",
+      "params": {
+        "sparse": 0.38,
+        "change": 0.67
+      },
+      "sample": "builtin:wire"
+    },
+    {
+      "id": "gain",
+      "type": "LEVEL",
+      "x": 720,
+      "y": 192,
+      "seed": 2026176299,
+      "character": "SOFT",
+      "params": {
+        "boost": 0.58,
+        "comp": 0
+      }
+    },
+    {
+      "id": "out2",
+      "type": "OUTPUT",
+      "x": 896,
+      "y": 192,
+      "seed": 2026184218,
+      "character": "SOFT",
+      "params": {
+        "level": 0.86
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "wire-1",
+      "from": {
+        "module": "phrase",
+        "port": "pitch"
+      },
+      "to": {
+        "module": "chip",
+        "port": "pitch"
+      }
+    },
+    {
+      "id": "wire-2",
+      "from": {
+        "module": "phrase",
+        "port": "gate"
+      },
+      "to": {
+        "module": "chip",
+        "port": "trigger"
+      }
+    },
+    {
+      "id": "wire-3",
+      "from": {
+        "module": "chip",
+        "port": "audio"
+      },
+      "to": {
+        "module": "filter",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-4",
+      "from": {
+        "module": "clock",
+        "port": "trigger"
+      },
+      "to": {
+        "module": "jump",
+        "port": "trigger"
+      }
+    },
+    {
+      "id": "wire-5",
+      "from": {
+        "module": "jump",
+        "port": "value"
+      },
+      "to": {
+        "module": "filter",
+        "port": "cutoff"
+      }
+    },
+    {
+      "id": "wire-6",
+      "from": {
+        "module": "jump",
+        "port": "value"
+      },
+      "to": {
+        "module": "reverse",
+        "port": "select"
+      }
+    },
+    {
+      "id": "wire-7",
+      "from": {
+        "module": "filter",
+        "port": "audio"
+      },
+      "to": {
+        "module": "reverse",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-8",
+      "from": {
+        "module": "reverse",
+        "port": "audio"
+      },
+      "to": {
+        "module": "out1",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-9",
+      "from": {
+        "module": "reverse",
+        "port": "seam"
+      },
+      "to": {
+        "module": "cuts",
+        "port": "trigger"
+      }
+    },
+    {
+      "id": "wire-10",
+      "from": {
+        "module": "cuts",
+        "port": "audio"
+      },
+      "to": {
+        "module": "gain",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-11",
+      "from": {
+        "module": "gain",
+        "port": "audio"
+      },
+      "to": {
+        "module": "out2",
+        "port": "audio"
+      }
+    }
+  ]
+}

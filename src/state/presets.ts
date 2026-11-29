@@ -1,4 +1,5 @@
 export {CURATED_PRESETS as PRESETS} from './curatedPresets';
+export {PLAYABLE_PRESETS,PRESET_GROUPS} from './presetLibrary';
 import { createModule, connect } from '../graph/PatchGraph';
 import type { ModuleType, Patch } from '../graph/types';
 const patch=(name:string,bpm:number,seed:number):Patch=>({version:1,layout:2,name,bpm,master:.65,seed,modules:[],connections:[]});

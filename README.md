@@ -6,7 +6,7 @@ A tiny modular playground for sound, chance and happy accidents.
 
 Connect little machines. Make strange sounds. See what happens.
 
-80 modules, 20 curated starting patches, snapshots and stereo WAV / AIFF recording. FOUND/CUTS and LOOP import WAV, PCM AIFF and browser-decodable audio including MP3 and M4A. OUTPUT offers an optional CLEAN 5 Hz DC filter; CLASSIC remains the unchanged default. Runs in your browser. No account or backend needed.
+80 modules, 28 starting patches (20 preserved originals + 8 featured studies), snapshots and stereo WAV / AIFF recording. FOUND/CUTS and LOOP import WAV, PCM AIFF and browser-decodable audio including MP3 and M4A. OUTPUT offers an optional CLEAN 5 Hz DC filter; CLASSIC remains the unchanged default. Runs in your browser. No account or backend needed.
 
 An old-computer face for a living sound circuit: green text, small pixel windows and a handful of signal colors.
 
@@ -167,3 +167,7 @@ PRIVATE COLLECTION is a fixed eight-slot associative CV memory. On TRIG it recal
 ## Social Machines
 
 CONTAGION borrows a donor's recent four inter-event intervals and signed CV changes. After enough exposure, a host temporarily uses a snapshot of that timing and contour; the donor can disappear without interrupting the acquired habit. Recovery resumes host events and imposes a seeded refractory period, requiring fresh exposure. EXPOSURE zero returns the host stream; RESET clears the history. TRACE reports the remaining influence. The module uses fixed storage, no audio buffers, no new feedback exceptions. Three multi-output studies are in [`public/presets/social-machines`](public/presets/social-machines/). Existing source/effect DSP, presets and recording are unchanged.
+
+## Patch Studies — starting library
+
+The preset menu now groups all 28 patches by musical behavior. Start here includes THE SAME DISTANCE (new startup for empty storage), PIXEL DUST, OPEN AGREEMENTS and SOFT CIRCUIT. The 20 original presets keep their calibrated sound and stable IDs; six selected research patches have separate featured copies with conservative initial mix/tuning, and two newly written studies cover sustained harmony/PM and abrupt reverse textures. Featured choices show a short listening/parameter hint when explicitly selected. Previously saved user patches always take priority. All eight featured studies have 2–3 independent OUTPUTs and 7–12 modules, are exported to `public/presets/featured/` during build, and are checked for onset, finite audio, peak headroom and nonempty stems. Actual listening and browser load are not claimed.
