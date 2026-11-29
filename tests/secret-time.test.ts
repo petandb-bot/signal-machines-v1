@@ -37,9 +37,9 @@ describe('secret time',()=>{
     }
     expect(counts.every(n=>n>80&&n<180)).toBe(true);expect(far).toBe(true);expect(nearAgain).toBe(true);
   },20000);
-  const index=JSON.parse(readFileSync('public/presets/secret-time/index.json','utf8')) as Array<{file:string;outputs:number}>;
+  const index=JSON.parse(readFileSync('presets/research/secret-time/index.json','utf8')) as Array<{file:string;outputs:number}>;
   it.each(index)('$file renders all independent stems',entry=>{
-    const patch=parsePatch(readFileSync('public/presets/secret-time/'+entry.file,'utf8')),g=new DSPGraph(rate);
+    const patch=parsePatch(readFileSync('presets/research/secret-time/'+entry.file,'utf8')),g=new DSPGraph(rate);
     if(patch.modules.some(m=>m.type==='CUTS'))g.setFoundAssets([builtinFound('glass')]);
     g.setPatch(patch);const ids=patch.modules.filter(m=>m.type==='OUTPUT').map(m=>m.id);expect(ids).toHaveLength(entry.outputs);g.activateStemTaps(ids);
     const l=new Float32Array(128),r=new Float32Array(128),energy=ids.map(()=>0);

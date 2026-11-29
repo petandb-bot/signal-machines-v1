@@ -23,6 +23,8 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Type check (before rendering and tests)
+        run: npm run typecheck
       - name: Test
         run: npm test
       - name: Build the app
