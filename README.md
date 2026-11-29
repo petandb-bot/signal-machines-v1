@@ -6,7 +6,7 @@ A tiny modular playground for sound, chance and happy accidents.
 
 Connect little machines. Make strange sounds. See what happens.
 
-76 modules, 20 curated starting patches, snapshots and stereo WAV / AIFF recording. FOUND/CUTS and LOOP import WAV, PCM AIFF and browser-decodable audio including MP3 and M4A. OUTPUT offers an optional CLEAN 5 Hz DC filter; CLASSIC remains the unchanged default. Runs in your browser. No account or backend needed.
+78 modules, 20 curated starting patches, snapshots and stereo WAV / AIFF recording. FOUND/CUTS and LOOP import WAV, PCM AIFF and browser-decodable audio including MP3 and M4A. OUTPUT offers an optional CLEAN 5 Hz DC filter; CLASSIC remains the unchanged default. Runs in your browser. No account or backend needed.
 
 An old-computer face for a living sound circuit: green text, small pixel windows and a handful of signal colors.
 
@@ -153,3 +153,9 @@ Visuals are rendered only for intersecting canvases (including the expanded edit
 Three small event-driven machines with two visible controls and a hidden, seeded personality: AFTERTHOUGHT (selective delayed CV memories), INDIFFERENCE (stimulus-specific habituation), MISUNDERSTANDING (imperfect phrase recall). Connect CV and trigger inputs; route their event outputs to a sound source or gate. RESET forgets the current experience. Their internal histories are runtime state, not additional JSON parameters. Reloading a patch restarts the experience. Existing DSP and curated patches are unchanged.
 
 Four optional multi-output JSON studies are in [`public/presets/secret-mechanisms`](public/presets/secret-mechanisms/). Load them from the patch menu; they do not replace the curated collection. The last study uses a built-in synthetic GLASS sample.
+
+## Invisible optimization / Secret Time
+
+The production compiler uses five sample-equivalent implementations of NERVE, TIDE, FERAL, LEVEL and JUMP. Their prior sources remain immutable reference implementations for the historical hash guards and direct sample/event/telemetry A/B tests. Only invariant results are cached: continuous CV, state evolution, smoothing, sample rate and FERAL's four substeps are unchanged. The new tests exercise 44.1/48/96 kHz, automation, resets and triggers; actual browser performance is not guaranteed by offline equivalence.
+
+ABSENCE learns expected event spacing and reacts to a missing event, with a bounded number of responses during prolonged silence. DISTANT RELATIVES produces two clocks that drift and approach through a seeded coupling law. Both use two visible controls and bounded internal state. Optional multi-output studies are in [`public/presets/secret-time`](public/presets/secret-time/); load them through the patch menu. The curated collection is unchanged.

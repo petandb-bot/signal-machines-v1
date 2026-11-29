@@ -18,7 +18,24 @@ export function drawModule(g:p5.Graphics,type:ModuleType,t?:ModuleTelemetry,live
   g.fill(INK.frame);
   for(let x=4;x<4+Math.round((W-8)*motion.activity);x+=4){point(g,x,2);point(g,W-5-x,H-3);}
   g.push();g.translate(motion.dx,motion.dy);g.fill(color);
-  if(type==='AFTERTHOUGHT'){
+  if(type==='ABSENCE'){
+    g.fill(INK.blue);for(let x=7;x<98;x+=3)point(g,x,31);
+    const wait=clamp(t.phase,0,1),trust=clamp(t.b,0,1);
+    for(let i=0;i<8;i++){g.fill(i/8<trust?color:INK.grid);g.rect(8+i*11,11,7,4);}
+    g.fill(color);for(let i=0;i<7;i++){const x=8+i*13;for(let y=31;y>18;y-=3)if(i!==4||t.envelope<.15)point(g,x,y,2);}
+    g.fill(INK.amber);g.rect(8,69,Math.round(wait*87),3);point(g,8+wait*87,60,2+Math.round(t.envelope*5));
+    g.fill(color);wave(g,t,49,12,8,2);
+  }else if(type==='DISTANT RELATIVES'){
+    const a=clamp(t.a,0,1),b=clamp(t.b,0,1),d=clamp(t.envelope,0,1);
+    for(let i=0;i<32;i++){
+      const angle=i*Math.PI/16;g.fill(INK.cyan);point(g,31+Math.cos(angle)*20,38+Math.sin(angle)*21);
+      g.fill(INK.purple);point(g,73+Math.cos(angle)*20,38+Math.sin(angle)*21);
+    }
+    g.fill(color);point(g,31+Math.cos(a*Math.PI*2)*20,38+Math.sin(a*Math.PI*2)*21,4);
+    g.fill(INK.amber);point(g,73+Math.cos(b*Math.PI*2)*20,38+Math.sin(b*Math.PI*2)*21,4);
+    for(let i=0;i<Math.round(1+(1-d)*8);i++)point(g,43+i*3,39);
+    g.fill(color);g.rect(8,72,Math.round(d*87),2);
+  }else if(type==='AFTERTHOUGHT'){
     // Traces remain visible only as an incomplete image of memory.
     const traces=t.bands??[];
     for(let i=0;i<8;i++){

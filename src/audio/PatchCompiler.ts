@@ -1,16 +1,16 @@
 import {Walls} from './modules/Walls';
 import {Reverse} from './modules/Reverse';
-import {Jump} from './modules/Jump';
+import {JumpOptimized as Jump} from './modules/JumpOptimized';
 import {Curve} from './modules/Curve';
 import {Phrase} from './modules/Phrase';
 import {Harmony} from './modules/Harmony';
 import {Plate} from './modules/Plate';
 import {Sympathy} from './modules/Sympathy';
-import {Nerve} from './modules/Nerve';
+import {NerveOptimized as Nerve} from './modules/NerveOptimized';
 import {Cuts} from './modules/Cuts';
 import {Loss} from './modules/Loss';
 import {Mirage} from './modules/Mirage';
-import {Level} from './modules/Level';
+import {LevelOptimized as Level} from './modules/LevelOptimized';
 import {Found} from './modules/Found';
 import {sampleModuleLimitError} from '../samples/FoundData';
 import {Smear} from './modules/Smear';
@@ -51,9 +51,9 @@ import {Chance} from './modules/Chance';
 import {Prism} from './modules/Prism';
 import {PartialInstrument as Partial} from './modules/PartialInstrument';
 import {Weft} from './modules/Weft';
-import {Tide} from './modules/Tide';
+import {TideOptimized as Tide} from './modules/TideOptimized';
 import {Bounce} from './modules/Bounce';
-import {Feral} from './modules/Feral';
+import {FeralOptimized as Feral} from './modules/FeralOptimized';
 import {Count} from './modules/Count';
 import {ByteMap} from './modules/Map';
 import {PitchFieldQuantize as Quantize} from './modules/PitchFieldQuantize';
@@ -78,7 +78,8 @@ import {Edge} from './modules/Edge';
 import {Mesh} from './modules/Mesh';
 import {Orbit} from './modules/Orbit';
 import {Afterthought,Indifference,Misunderstanding} from './modules/SecretMechanisms';
-const CLASSES = { AFTERTHOUGHT:Afterthought, INDIFFERENCE:Indifference, MISUNDERSTANDING:Misunderstanding, REVERSE:Reverse, JUMP:Jump, CURVE:Curve, PHRASE:Phrase, HARMONY:Harmony, WALLS:Walls, PLATE:Plate, SYMPATHY:Sympathy, NERVE:Nerve, CUTS:Cuts, LOSS:Loss, MIRAGE:Mirage, LEVEL:Level, FOUND:Found, SMEAR:Smear, FRICTION:Friction, PULSE: Pulse, BRANCH: Branch, FLOCK: Flock, ALLOY: Alloy, RESON: Reson, FRACTURE: Fracture, VENOM: Venom, SNAP: Snap, CAUSTIC: Caustic, TAPE:Tape, DRONE:Drone, SIEVE:Sieve, PARASITE:Parasite, VCA:Vca, SHAPE:Shape, SWITCH:Switch, LOOP:Loop, CHORUS:Chorus, CLOUD:Cloud, OSC:Osc, NOISE:Noise, FILTER:Filter, RING:Ring, COMB:Comb, SHIFT:Shift, CHANCE:Chance, PRISM:Prism, PARTIAL:Partial, WEFT:Weft, TIDE:Tide, BOUNCE:Bounce, FERAL:Feral, COUNT:Count, MAP:ByteMap, QUANTIZE:Quantize, SLEW:Slew, FORMANT:Formant, LOGIC:Logic, DUCK:Duck, SWARM:Swarm,UNSPENT:Unspent,SIDEWAYS:Sideways,QUORUM:Quorum,'FAULT LINE':FaultLine,CLIP:Clip,FUZZ:Fuzz,CRUSH:Crush,CHIP:Chip,TOUCH:Touch,PENDULUM:Pendulum,LPG:Lpg,OPERATOR:Operator,EDGE:Edge,MESH:Mesh,ORBIT:Orbit,CHAMBER: Chamber, OUTPUT: Output };
+import {Absence,DistantRelatives} from './modules/SecretTime';
+const CLASSES = { ABSENCE:Absence, 'DISTANT RELATIVES':DistantRelatives, AFTERTHOUGHT:Afterthought, INDIFFERENCE:Indifference, MISUNDERSTANDING:Misunderstanding, REVERSE:Reverse, JUMP:Jump, CURVE:Curve, PHRASE:Phrase, HARMONY:Harmony, WALLS:Walls, PLATE:Plate, SYMPATHY:Sympathy, NERVE:Nerve, CUTS:Cuts, LOSS:Loss, MIRAGE:Mirage, LEVEL:Level, FOUND:Found, SMEAR:Smear, FRICTION:Friction, PULSE: Pulse, BRANCH: Branch, FLOCK: Flock, ALLOY: Alloy, RESON: Reson, FRACTURE: Fracture, VENOM: Venom, SNAP: Snap, CAUSTIC: Caustic, TAPE:Tape, DRONE:Drone, SIEVE:Sieve, PARASITE:Parasite, VCA:Vca, SHAPE:Shape, SWITCH:Switch, LOOP:Loop, CHORUS:Chorus, CLOUD:Cloud, OSC:Osc, NOISE:Noise, FILTER:Filter, RING:Ring, COMB:Comb, SHIFT:Shift, CHANCE:Chance, PRISM:Prism, PARTIAL:Partial, WEFT:Weft, TIDE:Tide, BOUNCE:Bounce, FERAL:Feral, COUNT:Count, MAP:ByteMap, QUANTIZE:Quantize, SLEW:Slew, FORMANT:Formant, LOGIC:Logic, DUCK:Duck, SWARM:Swarm,UNSPENT:Unspent,SIDEWAYS:Sideways,QUORUM:Quorum,'FAULT LINE':FaultLine,CLIP:Clip,FUZZ:Fuzz,CRUSH:Crush,CHIP:Chip,TOUCH:Touch,PENDULUM:Pendulum,LPG:Lpg,OPERATOR:Operator,EDGE:Edge,MESH:Mesh,ORBIT:Orbit,CHAMBER: Chamber, OUTPUT: Output };
 export interface Route { source: DSPModule; output: number; input: number; signal: SignalType; delayed:boolean }
 export interface CompiledModule { dsp: DSPModule; incoming: Route[] }
 export function compilePatch(patch: Patch, sampleRate: number, existing = new Map<string, DSPModule>()) {
