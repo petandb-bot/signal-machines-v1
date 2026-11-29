@@ -18,7 +18,17 @@ export function drawModule(g:p5.Graphics,type:ModuleType,t?:ModuleTelemetry,live
   g.fill(INK.frame);
   for(let x=4;x<4+Math.round((W-8)*motion.activity);x+=4){point(g,x,2);point(g,W-5-x,H-3);}
   g.push();g.translate(motion.dx,motion.dy);g.fill(color);
-  if(type==='ABSENCE'){
+  if(type==='PRIVATE COLLECTION'){
+    const weights=t.bands??[];
+    for(let i=0;i<8;i++){
+      const x=8+i%4*23,y=13+Math.floor(i/4)*25,w=clamp(weights[i]??0,0,1);
+      g.fill(INK.grid);g.rect(x,y,17,17);
+      g.fill(color);for(let k=0;k<Math.round(w*12);k++)point(g,x+2+k%4*3,y+2+Math.floor(k/4)*4,2);
+      if(i===Math.round(clamp(t.phase,0,1)*7)){g.fill(INK.amber);point(g,x+16,y+16,3);}
+    }
+    g.fill(color);wave(g,t,68,9,7,2);
+    g.fill(INK.cyan);g.rect(8,75,Math.round(clamp(t.b,0,1)*87),2);
+  }else if(type==='ABSENCE'){
     g.fill(INK.blue);for(let x=7;x<98;x+=3)point(g,x,31);
     const wait=clamp(t.phase,0,1),trust=clamp(t.b,0,1);
     for(let i=0;i<8;i++){g.fill(i/8<trust?color:INK.grid);g.rect(8+i*11,11,7,4);}

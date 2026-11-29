@@ -1,0 +1,23 @@
+[
+  {
+    "file": "01-the-cabinet-of-small-things.json",
+    "name": "THE CABINET OF SMALL THINGS",
+    "description": "A repeating melodic key recalls a previously associated drifting value, not the present input.",
+    "modules": 8,
+    "outputs": 2
+  },
+  {
+    "file": "02-an-old-interpretation.json",
+    "name": "AN OLD INTERPRETATION",
+    "description": "A listener occasionally refuses new notes and revisits an older phrase.",
+    "modules": 8,
+    "outputs": 2
+  },
+  {
+    "file": "03-the-sound-of-a-familiar-place.json",
+    "name": "THE SOUND OF A FAMILIAR PLACE",
+    "description": "Protected recollections, rhythmic habituation and associative sample recall.",
+    "modules": 12,
+    "outputs": 3
+  }
+]

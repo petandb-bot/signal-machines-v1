@@ -1,0 +1,317 @@
+{
+  "version": 1,
+  "layout": 2,
+  "name": "THE CABINET OF SMALL THINGS",
+  "bpm": 78,
+  "master": 0.75,
+  "seed": 2026112920,
+  "modules": [
+    {
+      "id": "phrase",
+      "type": "PHRASE",
+      "x": 16,
+      "y": 16,
+      "seed": 2026112920,
+      "character": "METAL",
+      "params": {
+        "rate": 0.5,
+        "variation": 0
+      },
+      "mode": "16",
+      "phrase": {
+        "steps": [
+          {
+            "pitch": 0,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 3,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 7,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 3,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 5,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 7,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 5,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 3,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 7,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 3,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 5,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 7,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 5,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "lead",
+      "type": "ALLOY",
+      "x": 192,
+      "y": 16,
+      "seed": 2026120839,
+      "character": "SOFT",
+      "params": {
+        "body": 0.62,
+        "tension": 0.23
+      }
+    },
+    {
+      "id": "out1",
+      "type": "OUTPUT",
+      "x": 368,
+      "y": 16,
+      "seed": 2026128758,
+      "character": "METAL",
+      "params": {
+        "level": 0.92
+      }
+    },
+    {
+      "id": "drift",
+      "type": "TIDE",
+      "x": 16,
+      "y": 368,
+      "seed": 2026136677,
+      "character": "METAL",
+      "params": {
+        "flow": 0.43,
+        "range": 0.48
+      }
+    },
+    {
+      "id": "cabinet",
+      "type": "PRIVATE COLLECTION",
+      "x": 192,
+      "y": 192,
+      "seed": 2026144596,
+      "character": "METAL",
+      "params": {
+        "taste": 0.48,
+        "attachment": 0.82
+      }
+    },
+    {
+      "id": "reply",
+      "type": "OPERATOR",
+      "x": 368,
+      "y": 192,
+      "seed": 2026152515,
+      "character": "METAL",
+      "params": {
+        "tune": 0.65,
+        "depth": 0.23
+      }
+    },
+    {
+      "id": "gate",
+      "type": "LPG",
+      "x": 544,
+      "y": 192,
+      "seed": 2026160434,
+      "character": "METAL",
+      "params": {
+        "bite": 0.6,
+        "decay": 0.86
+      }
+    },
+    {
+      "id": "out2",
+      "type": "OUTPUT",
+      "x": 720,
+      "y": 192,
+      "seed": 2026168353,
+      "character": "METAL",
+      "params": {
+        "level": 0.93
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "wire-1",
+      "from": {
+        "module": "phrase",
+        "port": "pitch"
+      },
+      "to": {
+        "module": "lead",
+        "port": "pitch"
+      }
+    },
+    {
+      "id": "wire-2",
+      "from": {
+        "module": "phrase",
+        "port": "gate"
+      },
+      "to": {
+        "module": "lead",
+        "port": "trigger"
+      }
+    },
+    {
+      "id": "wire-3",
+      "from": {
+        "module": "lead",
+        "port": "audio"
+      },
+      "to": {
+        "module": "out1",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-4",
+      "from": {
+        "module": "phrase",
+        "port": "pitch"
+      },
+      "to": {
+        "module": "cabinet",
+        "port": "key"
+      }
+    },
+    {
+      "id": "wire-5",
+      "from": {
+        "module": "drift",
+        "port": "drift"
+      },
+      "to": {
+        "module": "cabinet",
+        "port": "value"
+      }
+    },
+    {
+      "id": "wire-6",
+      "from": {
+        "module": "phrase",
+        "port": "gate"
+      },
+      "to": {
+        "module": "cabinet",
+        "port": "trigger"
+      }
+    },
+    {
+      "id": "wire-7",
+      "from": {
+        "module": "cabinet",
+        "port": "value"
+      },
+      "to": {
+        "module": "reply",
+        "port": "pitch"
+      }
+    },
+    {
+      "id": "wire-8",
+      "from": {
+        "module": "cabinet",
+        "port": "event"
+      },
+      "to": {
+        "module": "gate",
+        "port": "strike"
+      }
+    },
+    {
+      "id": "wire-9",
+      "from": {
+        "module": "reply",
+        "port": "audio"
+      },
+      "to": {
+        "module": "gate",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-10",
+      "from": {
+        "module": "gate",
+        "port": "audio"
+      },
+      "to": {
+        "module": "out2",
+        "port": "audio"
+      }
+    }
+  ]
+}
