@@ -46,6 +46,7 @@ export const MODULE_COLORS = {
   CHAMBER: PALETTE.purple, OUTPUT: PALETTE.green,
   CURVE: PALETTE.cyanSoft, PHRASE: PALETTE.limeSoft, HARMONY: PALETTE.purpleSoft,
   REVERSE: PALETTE.blueBright, JUMP: PALETTE.redBright,
+  AFTERTHOUGHT: PALETTE.greenSoft, INDIFFERENCE: PALETTE.amberSoft, MISUNDERSTANDING: PALETTE.purpleSoft,
 } as const;
 
 export const SIGNAL_INKS = {audio: PALETTE.amber, control: PALETTE.cyan, trigger: PALETTE.green};

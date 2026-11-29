@@ -20,7 +20,7 @@ export class ModuleHelpPanel {
     top.append(element('span','','Module help'),
       button('×','Close module help',()=>this.onClose()));
     const introduction=element('p','module-help-intro',
-      '68 small machines. Each has a role, not a fixed musical outcome. A clock or a pitch relationship can support irregular, unstable sound.');
+      `${Object.keys(DEFINITIONS).length} small machines. Each has a role, not a fixed musical outcome. A clock or a pitch relationship can support irregular, unstable sound.`);
     const signals=element('p','module-help-signals',
       'AUDIO = sound · CLOCK / TRIG = events · PITCH / CTRL = changes to another module');
     this.search.type='search';

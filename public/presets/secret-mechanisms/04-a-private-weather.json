@@ -1,0 +1,443 @@
+{
+  "version": 1,
+  "layout": 2,
+  "name": "A PRIVATE WEATHER",
+  "bpm": 82,
+  "master": 0.72,
+  "seed": 2026112904,
+  "modules": [
+    {
+      "id": "p",
+      "type": "PHRASE",
+      "x": 16,
+      "y": 16,
+      "seed": 2026112904,
+      "character": "METAL",
+      "params": {
+        "rate": 0.5,
+        "variation": 0.04
+      },
+      "mode": "16",
+      "phrase": {
+        "steps": [
+          {
+            "pitch": 0,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 3,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 5,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 7,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 10,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 7,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 5,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 3,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 5,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 7,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 9,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 7,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 3,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 2,
+            "length": 0.92,
+            "velocity": 0.8,
+            "rest": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "lead",
+      "type": "OPERATOR",
+      "x": 192,
+      "y": 16,
+      "seed": 2026120823,
+      "character": "METAL",
+      "params": {
+        "tune": 0.55,
+        "depth": 0.27
+      }
+    },
+    {
+      "id": "g1",
+      "type": "LPG",
+      "x": 368,
+      "y": 16,
+      "seed": 2026128742,
+      "character": "METAL",
+      "params": {
+        "bite": 0.55,
+        "decay": 0.8
+      }
+    },
+    {
+      "id": "o1",
+      "type": "OUTPUT",
+      "x": 544,
+      "y": 16,
+      "seed": 2026136661,
+      "character": "METAL",
+      "params": {
+        "level": 0.94
+      }
+    },
+    {
+      "id": "memory",
+      "type": "AFTERTHOUGHT",
+      "x": 192,
+      "y": 192,
+      "seed": 2026144580,
+      "character": "METAL",
+      "params": {
+        "retention": 0.81,
+        "distance": 0.38
+      }
+    },
+    {
+      "id": "listener",
+      "type": "INDIFFERENCE",
+      "x": 368,
+      "y": 192,
+      "seed": 2026152499,
+      "character": "METAL",
+      "params": {
+        "patience": 0.4,
+        "sensitivity": 0.57
+      }
+    },
+    {
+      "id": "reply",
+      "type": "OPERATOR",
+      "x": 544,
+      "y": 192,
+      "seed": 2026160418,
+      "character": "METAL",
+      "params": {
+        "tune": 0.78,
+        "depth": 0.32
+      }
+    },
+    {
+      "id": "g2",
+      "type": "LPG",
+      "x": 720,
+      "y": 192,
+      "seed": 2026168337,
+      "character": "METAL",
+      "params": {
+        "bite": 0.63,
+        "decay": 0.82
+      }
+    },
+    {
+      "id": "o2",
+      "type": "OUTPUT",
+      "x": 896,
+      "y": 192,
+      "seed": 2026176256,
+      "character": "METAL",
+      "params": {
+        "level": 0.94
+      }
+    },
+    {
+      "id": "cuts",
+      "type": "CUTS",
+      "x": 544,
+      "y": 368,
+      "seed": 2026184175,
+      "character": "METAL",
+      "params": {
+        "sparse": 0.65,
+        "change": 0.33
+      },
+      "sample": "builtin:glass"
+    },
+    {
+      "id": "cloud",
+      "type": "CLOUD",
+      "x": 720,
+      "y": 368,
+      "seed": 2026192094,
+      "character": "METAL",
+      "params": {
+        "grain": 0.76,
+        "spread": 0.49
+      }
+    },
+    {
+      "id": "level",
+      "type": "LEVEL",
+      "x": 896,
+      "y": 368,
+      "seed": 2026200013,
+      "character": "METAL",
+      "params": {
+        "boost": 0.67,
+        "comp": 0
+      }
+    },
+    {
+      "id": "o3",
+      "type": "OUTPUT",
+      "x": 1072,
+      "y": 368,
+      "seed": 2026207932,
+      "character": "METAL",
+      "params": {
+        "level": 0.9
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "wire-1",
+      "from": {
+        "module": "p",
+        "port": "pitch"
+      },
+      "to": {
+        "module": "lead",
+        "port": "pitch"
+      }
+    },
+    {
+      "id": "wire-2",
+      "from": {
+        "module": "p",
+        "port": "gate"
+      },
+      "to": {
+        "module": "g1",
+        "port": "strike"
+      }
+    },
+    {
+      "id": "wire-3",
+      "from": {
+        "module": "lead",
+        "port": "audio"
+      },
+      "to": {
+        "module": "g1",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-4",
+      "from": {
+        "module": "g1",
+        "port": "audio"
+      },
+      "to": {
+        "module": "o1",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-5",
+      "from": {
+        "module": "p",
+        "port": "pitch"
+      },
+      "to": {
+        "module": "memory",
+        "port": "cv"
+      }
+    },
+    {
+      "id": "wire-6",
+      "from": {
+        "module": "p",
+        "port": "gate"
+      },
+      "to": {
+        "module": "memory",
+        "port": "trigger"
+      }
+    },
+    {
+      "id": "wire-7",
+      "from": {
+        "module": "memory",
+        "port": "value"
+      },
+      "to": {
+        "module": "listener",
+        "port": "cv"
+      }
+    },
+    {
+      "id": "wire-8",
+      "from": {
+        "module": "memory",
+        "port": "event"
+      },
+      "to": {
+        "module": "listener",
+        "port": "trigger"
+      }
+    },
+    {
+      "id": "wire-9",
+      "from": {
+        "module": "memory",
+        "port": "value"
+      },
+      "to": {
+        "module": "reply",
+        "port": "pitch"
+      }
+    },
+    {
+      "id": "wire-10",
+      "from": {
+        "module": "listener",
+        "port": "event"
+      },
+      "to": {
+        "module": "g2",
+        "port": "strike"
+      }
+    },
+    {
+      "id": "wire-11",
+      "from": {
+        "module": "reply",
+        "port": "audio"
+      },
+      "to": {
+        "module": "g2",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-12",
+      "from": {
+        "module": "g2",
+        "port": "audio"
+      },
+      "to": {
+        "module": "o2",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-13",
+      "from": {
+        "module": "listener",
+        "port": "event"
+      },
+      "to": {
+        "module": "cuts",
+        "port": "trigger"
+      }
+    },
+    {
+      "id": "wire-14",
+      "from": {
+        "module": "cuts",
+        "port": "audio"
+      },
+      "to": {
+        "module": "cloud",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-15",
+      "from": {
+        "module": "cloud",
+        "port": "audio"
+      },
+      "to": {
+        "module": "level",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-16",
+      "from": {
+        "module": "level",
+        "port": "audio"
+      },
+      "to": {
+        "module": "o3",
+        "port": "audio"
+      }
+    }
+  ]
+}
