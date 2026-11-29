@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "layout": 2,
+  "name": "THINGS THAT DID NOT HAPPEN",
+  "bpm": 76,
+  "master": 0.75,
+  "seed": 2026112910,
+  "modules": [
+    {
+      "id": "phrase",
+      "type": "PHRASE",
+      "x": 16,
+      "y": 16,
+      "seed": 2026112910,
+      "character": "METAL",
+      "params": {
+        "rate": 0.5,
+        "variation": 0
+      },
+      "mode": "16",
+      "phrase": {
+        "steps": [
+          {
+            "pitch": 0,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 3,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 7,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 9,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 7,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": true
+          },
+          {
+            "pitch": 5,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 3,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 2,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 3,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 7,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 10,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": true
+          },
+          {
+            "pitch": 7,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 5,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 2,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "voice",
+      "type": "ALLOY",
+      "x": 192,
+      "y": 16,
+      "seed": 2026120829,
+      "character": "SOFT",
+      "params": {
+        "body": 0.68,
+        "tension": 0.22
+      }
+    },
+    {
+      "id": "o1",
+      "type": "OUTPUT",
+      "x": 368,
+      "y": 16,
+      "seed": 2026128748,
+      "character": "METAL",
+      "params": {
+        "level": 0.9
+      }
+    },
+    {
+      "id": "missing",
+      "type": "ABSENCE",
+      "x": 192,
+      "y": 192,
+      "seed": 2026136667,
+      "character": "METAL",
+      "params": {
+        "expectation": 0.9,
+        "tolerance": 0.22
+      }
+    },
+    {
+      "id": "reson",
+      "type": "RESON",
+      "x": 368,
+      "y": 192,
+      "seed": 2026144586,
+      "character": "METAL",
+      "params": {
+        "material": 0.43,
+        "decay": 0.85
+      }
+    },
+    {
+      "id": "gain",
+      "type": "LEVEL",
+      "x": 544,
+      "y": 192,
+      "seed": 2026152505,
+      "character": "METAL",
+      "params": {
+        "boost": 0.64,
+        "comp": 0
+      }
+    },
+    {
+      "id": "o2",
+      "type": "OUTPUT",
+      "x": 720,
+      "y": 192,
+      "seed": 2026160424,
+      "character": "METAL",
+      "params": {
+        "level": 0.95
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "wire-1",
+      "from": {
+        "module": "phrase",
+        "port": "pitch"
+      },
+      "to": {
+        "module": "voice",
+        "port": "pitch"
+      }
+    },
+    {
+      "id": "wire-2",
+      "from": {
+        "module": "phrase",
+        "port": "gate"
+      },
+      "to": {
+        "module": "voice",
+        "port": "trigger"
+      }
+    },
+    {
+      "id": "wire-3",
+      "from": {
+        "module": "voice",
+        "port": "audio"
+      },
+      "to": {
+        "module": "o1",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-4",
+      "from": {
+        "module": "phrase",
+        "port": "gate"
+      },
+      "to": {
+        "module": "missing",
+        "port": "trigger"
+      }
+    },
+    {
+      "id": "wire-5",
+      "from": {
+        "module": "missing",
+        "port": "missing"
+      },
+      "to": {
+        "module": "reson",
+        "port": "trigger"
+      }
+    },
+    {
+      "id": "wire-6",
+      "from": {
+        "module": "phrase",
+        "port": "pitch"
+      },
+      "to": {
+        "module": "reson",
+        "port": "pitch"
+      }
+    },
+    {
+      "id": "wire-7",
+      "from": {
+        "module": "reson",
+        "port": "audio"
+      },
+      "to": {
+        "module": "gain",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-8",
+      "from": {
+        "module": "gain",
+        "port": "audio"
+      },
+      "to": {
+        "module": "o2",
+        "port": "audio"
+      }
+    }
+  ]
+}

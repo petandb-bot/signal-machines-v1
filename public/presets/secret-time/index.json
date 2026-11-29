@@ -1,0 +1,23 @@
+[
+  {
+    "file": "01-things-that-did-not-happen.json",
+    "name": "THINGS THAT DID NOT HAPPEN",
+    "description": "A melodic metal voice leaves gaps; a resonant instrument answers missing events.",
+    "modules": 7,
+    "outputs": 2
+  },
+  {
+    "file": "02-the-same-distance.json",
+    "name": "THE SAME DISTANCE",
+    "description": "Two gently articulated melodies move with related, slowly drifting clocks.",
+    "modules": 9,
+    "outputs": 2
+  },
+  {
+    "file": "03-a-place-between-us.json",
+    "name": "A PLACE BETWEEN US",
+    "description": "Related clocks drive two instruments; missing notes invite short GLASS fragments.",
+    "modules": 12,
+    "outputs": 3
+  }
+]
