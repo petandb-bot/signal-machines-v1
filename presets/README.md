@@ -12,6 +12,8 @@ All authored patch JSON belongs here. The menu registry is `src/state/presetLibr
 
 `npm run dev` and `npm run build` run `scripts/package-curated-presets.mjs`. It derives the public downloads from this directory and the registry. Public preset URLs remain `presets/curated/`, `presets/featured/` and the four historical series names. A generated `presets/index.json` lists all playable choices and research collections.
 
+All 28 playable choices receive a final 0.9× OUTPUT trim (about -0.92 dB) when created, after historical calibration if applicable. Generated downloads contain the same levels. JSON imports and saved user patches are not trimmed again.
+
 The source ZIP includes authoring sources, not generated public preset copies. The next build recreates them. Existing exported JSON remains compatible.
 
 Historical audio tests use the original twenty-item `PRESETS` export and the separate `LEGACY_PRESETS` generators. App code uses `PLAYABLE_PRESETS` and `PRESET_GROUPS`. Do not add a new registry or hand-edit generated downloads.

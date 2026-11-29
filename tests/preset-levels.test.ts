@@ -1,8 +1,8 @@
 import {describe,it,expect} from 'vitest';
 import {readFileSync} from 'node:fs';
-import {PRESETS} from '../src/state/presets';
+import {PRESETS,PLAYABLE_PRESETS} from '../src/state/presets';
 import {parsePatch} from '../src/state/PatchStorage';
-import {PRESET_GAINS} from '../src/state/presetLevels';
+import {PRESET_GAINS,calibratePreset,PRESET_OUTPUT_TRIM} from '../src/state/presetLevels';
 import {DSPGraph} from '../src/audio/DSPGraph';
 import {builtinFound} from '../src/samples/FoundData';
 import type {Patch} from '../src/graph/types';
@@ -37,4 +37,16 @@ describe('curated fixed output gain calibration',()=>{
     expect(b.rms).toBeLessThanOrEqual(a.rms*PRESET_GAINS[id]*1.05);
     expect(b.peak).toBeLessThan(.55);
   },20000);
+});
+
+describe('gentle output trim',()=>{
+  it.each(PLAYABLE_PRESETS.map(p=>[p.id,p] as const))('%s changes only final OUTPUT levels',(id,preset)=>{
+    const original=PRESETS.some(p=>p.id===id);
+    const raw=parsePatch(readFileSync('presets/'+(original?'curated':'featured')+'/'+id+'.json','utf8'));
+    const before=original?calibratePreset(id,raw):raw;
+    const expected=structuredClone(before);
+    for(const m of expected.modules)if(m.type==='OUTPUT')m.params.level*=PRESET_OUTPUT_TRIM;
+    expect(preset.create()).toEqual(expected);
+    expect(preset.create()).toEqual(expected); // no cumulative trim on repeated selection
+  });
 });
