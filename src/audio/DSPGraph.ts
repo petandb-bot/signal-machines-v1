@@ -118,8 +118,9 @@ export class DSPGraph {
     // All graph compilation/allocation occurs at a render-quantum boundary while muted.
     if (this.fading && this.fade === 0 && this.pending) { this.commit(this.pending,this.pendingReset,this.preserveLoops); this.pending = null; this.pendingReset = false;this.preserveLoops=false; this.fading = false; }
   }
-  telemetry(): EngineTelemetry {
-    const telemetry: EngineTelemetry = {modules:Object.fromEntries(Array.from(this.modules, ([id,dsp])=>[id,dsp.telemetry()])),peak:this.peak,rms:Math.sqrt(this.energy / Math.max(1,this.measured)),sample:this.sample,faults:this.faults,
+  // Display-only projection. Audio processing and wave capture remain unchanged.
+  telemetry(visibleIds?:ReadonlySet<string>): EngineTelemetry {
+    const telemetry: EngineTelemetry = {modules:Object.fromEntries(Array.from(this.modules, ([id,dsp])=>[id,!visibleIds||visibleIds.has(id)||dsp.state.type==='LOOP'?dsp.telemetry():{a:dsp.a,b:dsp.b,phase:dsp.phase,envelope:dsp.envelope,levelL:dsp.levelL,levelR:dsp.levelR,triggerSample:dsp.triggerSample,wave:[]}])),peak:this.peak,rms:Math.sqrt(this.energy / Math.max(1,this.measured)),sample:this.sample,faults:this.faults,
       integrity:{masterDrivePeak:this.masterDrivePeak,nearCeilingFraction:this.saturatedFrames/Math.max(1,this.measured),largestSampleStep:this.largestStep}};
     this.peak = this.energy = this.measured = this.masterDrivePeak = this.saturatedFrames = this.largestStep = 0; return telemetry;
   }

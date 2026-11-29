@@ -91,7 +91,7 @@ export class AppController {
     this.audio.onRecordingReady=result=>{download(result.blob,result.filename??`signal-machines-${result.extension==='zip'?'stems-':''}${Date.now()}.${result.extension}`);this.refreshTransport();this.notify('Recording downloaded');};
     this.audio.onError=message=>{this.refreshTransport();this.notify(message,true);};
     this.editor.render();this.refreshProject();
-    new PixelRenderer(this.store,this.root,()=>{this.workspace.updateActivity();this.meter.style.setProperty('--level',`${Math.min(100,(this.store.telemetry?.peak??0)*158)}%`);});
+    new PixelRenderer(this.store,this.root,()=>{this.workspace.updateActivity();const level=`${Math.min(100,(this.store.telemetry?.peak??0)*158)}%`;if(this.meter.style.getPropertyValue('--level')!==level)this.meter.style.setProperty('--level',level);},(ids,hidden)=>this.audio.setVisualTelemetry(ids,hidden));
     document.addEventListener('keydown',event=>{
       if(event.key==='Escape'&&this.root.classList.contains('editor-visible')&&this.editor.cancelDelete()){event.preventDefault();return;}
       if(event.key==='Escape'&&this.root.classList.contains('help-visible')){event.preventDefault();this.closePanels();this.menuButton.focus();return;}

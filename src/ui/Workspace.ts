@@ -220,7 +220,9 @@ export class Workspace {
     if(this.armed){const module=this.store.patch.modules.find(m=>m.id===this.armed!.module)!;const ports=this.armed.direction==='out'?DEFINITIONS[module.type].outputs:DEFINITIONS[module.type].inputs;const port=ports.find(p=>p.id===this.armed!.port)!;this.hint.replaceChildren(element('span','',`${module.type} / ${port.label} → tap a ${port.signal} ${port.direction==='out'?'input':'output'}`),button('×','Cancel connection',()=>this.cancelDrag()));}else this.hint.replaceChildren();
   }
   private path(from:{x:number;y:number},to:{x:number;y:number}){const bend=Math.max(30,Math.abs(to.x-from.x)*.4);return`M ${from.x} ${from.y} C ${from.x+bend} ${from.y}, ${to.x-bend} ${to.y}, ${to.x} ${to.y}`;}
+  private activityDirty=true;private lastActivityTelemetry?:StateStore['telemetry'];
   renderCables(){
+    this.activityDirty=true;
     this.svg.replaceChildren();
     for(const [index,edge] of this.store.patch.connections.entries()){
       const from=this.store.patch.modules.find(m=>m.id===edge.from.module)!,to=this.store.patch.modules.find(m=>m.id===edge.to.module)!;
@@ -234,7 +236,10 @@ export class Workspace {
     if(this.armed){const origin=this.origin(this.armed),path=document.createElementNS(NS,'path');path.setAttribute('d',this.armed.direction==='out'?this.path(origin,this.cableEnd):this.path(this.cableEnd,origin));const module=this.store.patch.modules.find(m=>m.id===this.armed!.module)!;const port=[...DEFINITIONS[module.type].inputs,...DEFINITIONS[module.type].outputs].find(p=>p.id===this.armed!.port&&p.direction===this.armed!.direction) as PortDefinition;path.setAttribute('stroke',SIGNAL_COLORS[port.signal]);path.classList.add('cable-line','preview');this.svg.append(path);}
   }
   updateActivity(){
-    this.nodes.querySelectorAll<HTMLElement>('.module-card').forEach(card=>{const t=this.store.telemetry?.modules[card.dataset.module!],module=this.store.patch.modules.find(m=>m.id===card.dataset.module);const activity=module?signalMotion(module.type,t).activity:0;card.style.setProperty('--activity',String(activity));});
+    if(!this.activityDirty&&this.lastActivityTelemetry===this.store.telemetry)return;
+    this.activityDirty=false;this.lastActivityTelemetry=this.store.telemetry;
+    const modules=new Map(this.store.patch.modules.map(m=>[m.id,m]));
+    this.nodes.querySelectorAll<HTMLElement>('.module-card').forEach(card=>{const t=this.store.telemetry?.modules[card.dataset.module!],module=modules.get(card.dataset.module!);const activity=module?signalMotion(module.type,t).activity:0;card.style.setProperty('--activity',String(activity));});
     this.svg.querySelectorAll<SVGGElement>('.cable-group').forEach(group=>{const t=this.store.telemetry?.modules[group.dataset.source!];const activity=t?(group.dataset.signal==='control'?(group.dataset.port==='activity'?t.envelope:Math.abs(group.dataset.port==='controlB'||group.dataset.port==='fever'?t.b:t.a)):t.envelope):0;group.style.setProperty('--cable-activity',String(.25+Math.min(1,activity*4)*.65));});
   }
 }
