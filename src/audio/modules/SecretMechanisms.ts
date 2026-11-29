@@ -46,8 +46,8 @@ export class Afterthought extends DSPModule {
       if(rise){
         const cv=finiteCV(this.inputL[0]),novelty=Math.min(1,Math.abs(cv-this.last));this.last=cv;
         const weight=unit(.35+.35*novelty+.3*(1-Math.abs(cv-this.taste)*.5));
-        let slot=-1,weakest=0;
-        for(let i=0;i<SLOTS;i++){if(this.due[i]<0){slot=i;break;}if(this.weights[i]<this.weights[weakest])weakest=i;}
+        let slot=-1,weakest=this.selectedMode==='KEEP'?2:0;
+        for(let i=0;i<SLOTS;i++){if(this.due[i]<0){slot=i;break;}if((this.selectedMode!=='KEEP'||i>=2)&&this.weights[i]<this.weights[weakest])weakest=i;}
         // When full, a familiar weak event cannot erase a stronger surviving trace.
         if(slot<0&&weight>=this.weights[weakest]*(.55+retention*.45))slot=weakest;
         if(slot>=0){
@@ -74,18 +74,29 @@ export class Indifference extends DSPModule {
   private readonly recovery=.7+this.random.next()*.9;
   private readonly interest=.85+this.random.next()*.3;
   private high=false;private resetHigh=false;private last=0;private response=0;
+  private lastEvent=-1;private interval=0;
   private readonly fade=1/(this.sampleRate*.25);
   process(sample:number){
     const trigger=this.inputL[1]>.5,reset=this.inputL[2]>.5,rise=trigger&&!this.high;this.high=trigger;
     let fire=false;
     if(reset){
-      if(!this.resetHigh){this.familiar.fill(0);this.seen.fill(-1);this.last=this.response=this.a=this.b=this.phase=this.envelope=0;}
+      if(!this.resetHigh){this.familiar.fill(0);this.seen.fill(-1);this.last=this.response=this.a=this.b=this.phase=this.envelope=0;this.lastEvent=-1;this.interval=0;}
     }else if(rise){
       const cv=finiteCV(this.inputL[0]),patience=this.parameters[0],sensitivity=this.parameters[1];
-      const bin=Math.max(0,Math.min(SLOTS-1,Math.floor((cv+1+this.bias)*SLOTS*.5)));
+      let bin=Math.max(0,Math.min(SLOTS-1,Math.floor((cv+1+this.bias)*SLOTS*.5)));
+      let timingNovelty=0;
+      if(this.selectedMode==='CADENCE'){
+        const gap=this.lastEvent<0?0:Math.max(1,sample-this.lastEvent);
+        const ratio=this.interval>0&&gap>0?gap/this.interval:1;
+        const family=ratio<.72?0:ratio<1.38?1:ratio<2.15?2:3;
+        bin=family*2+(cv-this.last<-.025?1:0);
+        timingNovelty=Math.min(1,Math.abs(ratio-1)*.7);
+        if(gap>0)this.interval=this.interval?this.interval+(gap-this.interval)*.08:gap;
+      }
+      this.lastEvent=sample;
       const previous=this.seen[bin],seconds=(.9+patience*patience*24)*this.recovery;
       const old=previous<0?0:this.familiar[bin]*Math.exp(-(sample-previous)/(this.sampleRate*seconds));
-      const novelty=Math.min(1,Math.abs(cv-this.last)*1.5);this.last=cv;
+      const novelty=this.selectedMode==='CADENCE'?timingNovelty:Math.min(1,Math.abs(cv-this.last)*1.5);this.last=cv;
       this.response=unit((1-old)*this.interest+novelty*.32);
       fire=this.response>=(.73-sensitivity*.6);
       this.familiar[bin]=unit(old+(.18+(1-patience)*.34)*(1-old)*.75);
@@ -106,6 +117,7 @@ export class Misunderstanding extends DSPModule {
   private readonly favorite=Math.floor(this.random.next()*SLOTS);
   private readonly tendency=.75+this.random.next()*.5;
   private count=0;private write=0;private read=0;private repeats=0;
+  private acquired=0;private heldRecalls=0;
   private learnHigh=false;private recallHigh=false;private resetHigh=false;private value=0;private similarity=0;
   private readonly fade=1/(this.sampleRate*.25);
   process(sample:number){
@@ -113,8 +125,10 @@ export class Misunderstanding extends DSPModule {
     const learnRise=learn&&!this.learnHigh,recallRise=recall&&!this.recallHigh;
     this.learnHigh=learn;this.recallHigh=recall;let fire=false;
     if(reset){
-      if(!this.resetHigh){this.notes.fill(0);this.errors.fill(0);this.count=this.write=this.read=this.repeats=this.value=this.similarity=this.envelope=0;this.phase=0;}
+      if(!this.resetHigh){this.notes.fill(0);this.errors.fill(0);this.count=this.write=this.read=this.repeats=this.value=this.similarity=this.envelope=0;this.phase=0;this.acquired=this.heldRecalls=0;}
     }else{
+      const fixation=this.selectedMode==='FIXATION';
+      if(!fixation)this.acquired=this.heldRecalls=0;
       const fidelity=this.parameters[0],distortion=this.parameters[1],strength=(1-fidelity)*distortion;
       // Recall before writing on coincident edges, so the reply belongs to earlier input.
       if((recallRise||(!this.inputConnected[2]&&learnRise))&&this.count){
@@ -130,11 +144,13 @@ export class Misunderstanding extends DSPModule {
         fire=!(strength>.08&&this.random.next()<strength*.28);
         this.phase=this.read/Math.max(1,this.count-1);
         this.read=(this.read+1)%this.count;if(this.read===0)this.repeats++;
+        if(fixation&&this.heldRecalls>0)this.heldRecalls--;
       }
-      if(learnRise){
+      if(learnRise&&(!fixation||this.heldRecalls===0)){
         const incoming=finiteCV(this.inputL[0]);
         if(Math.abs(this.notes[this.write]-incoming)>.015)this.errors[this.write]=0;
         this.notes[this.write]=incoming;this.write=(this.write+1)%SLOTS;this.count=Math.min(SLOTS,this.count+1);
+        if(fixation&&++this.acquired>=SLOTS){this.acquired=0;this.heldRecalls=SLOTS*(2+Math.floor(distortion*this.tendency*3));this.read=0;}
       }
     }
     this.resetHigh=reset;

@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "layout": 2,
+  "name": "AN OLD INTERPRETATION",
+  "bpm": 70,
+  "master": 0.75,
+  "seed": 2026112921,
+  "modules": [
+    {
+      "id": "clock",
+      "type": "DISTANT RELATIVES",
+      "x": 16,
+      "y": 192,
+      "seed": 2026112921,
+      "character": "METAL",
+      "params": {
+        "affinity": 0.65,
+        "freedom": 0.68
+      }
+    },
+    {
+      "id": "phrase",
+      "type": "PHRASE",
+      "x": 192,
+      "y": 16,
+      "seed": 2026120840,
+      "character": "METAL",
+      "params": {
+        "rate": 0.5,
+        "variation": 0
+      },
+      "mode": "16",
+      "phrase": {
+        "steps": [
+          {
+            "pitch": 0,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 3,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 7,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 10,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 7,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 5,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 3,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 2,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": -2,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 3,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 7,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 9,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 7,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 5,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 2,
+            "length": 0.93,
+            "velocity": 0.8,
+            "rest": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "lead",
+      "type": "ALLOY",
+      "x": 368,
+      "y": 16,
+      "seed": 2026128759,
+      "character": "SOFT",
+      "params": {
+        "body": 0.73,
+        "tension": 0.24
+      }
+    },
+    {
+      "id": "out1",
+      "type": "OUTPUT",
+      "x": 544,
+      "y": 16,
+      "seed": 2026136678,
+      "character": "METAL",
+      "params": {
+        "level": 0.91
+      }
+    },
+    {
+      "id": "copy",
+      "type": "MISUNDERSTANDING",
+      "x": 368,
+      "y": 192,
+      "seed": 2026144597,
+      "character": "METAL",
+      "params": {
+        "fidelity": 0.38,
+        "distortion": 0.82
+      },
+      "mode": "FIXATION"
+    },
+    {
+      "id": "reply",
+      "type": "OPERATOR",
+      "x": 544,
+      "y": 192,
+      "seed": 2026152516,
+      "character": "METAL",
+      "params": {
+        "tune": 0.7,
+        "depth": 0.22
+      }
+    },
+    {
+      "id": "gate",
+      "type": "LPG",
+      "x": 720,
+      "y": 192,
+      "seed": 2026160435,
+      "character": "METAL",
+      "params": {
+        "bite": 0.62,
+        "decay": 0.86
+      }
+    },
+    {
+      "id": "out2",
+      "type": "OUTPUT",
+      "x": 896,
+      "y": 192,
+      "seed": 2026168354,
+      "character": "METAL",
+      "params": {
+        "level": 0.94
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "wire-1",
+      "from": {
+        "module": "clock",
+        "port": "a"
+      },
+      "to": {
+        "module": "phrase",
+        "port": "clock"
+      }
+    },
+    {
+      "id": "wire-2",
+      "from": {
+        "module": "clock",
+        "port": "b"
+      },
+      "to": {
+        "module": "copy",
+        "port": "recall"
+      }
+    },
+    {
+      "id": "wire-3",
+      "from": {
+        "module": "phrase",
+        "port": "pitch"
+      },
+      "to": {
+        "module": "lead",
+        "port": "pitch"
+      }
+    },
+    {
+      "id": "wire-4",
+      "from": {
+        "module": "phrase",
+        "port": "gate"
+      },
+      "to": {
+        "module": "lead",
+        "port": "trigger"
+      }
+    },
+    {
+      "id": "wire-5",
+      "from": {
+        "module": "lead",
+        "port": "audio"
+      },
+      "to": {
+        "module": "out1",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-6",
+      "from": {
+        "module": "phrase",
+        "port": "pitch"
+      },
+      "to": {
+        "module": "copy",
+        "port": "cv"
+      }
+    },
+    {
+      "id": "wire-7",
+      "from": {
+        "module": "phrase",
+        "port": "gate"
+      },
+      "to": {
+        "module": "copy",
+        "port": "learn"
+      }
+    },
+    {
+      "id": "wire-8",
+      "from": {
+        "module": "copy",
+        "port": "value"
+      },
+      "to": {
+        "module": "reply",
+        "port": "pitch"
+      }
+    },
+    {
+      "id": "wire-9",
+      "from": {
+        "module": "copy",
+        "port": "event"
+      },
+      "to": {
+        "module": "gate",
+        "port": "strike"
+      }
+    },
+    {
+      "id": "wire-10",
+      "from": {
+        "module": "reply",
+        "port": "audio"
+      },
+      "to": {
+        "module": "gate",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-11",
+      "from": {
+        "module": "gate",
+        "port": "audio"
+      },
+      "to": {
+        "module": "out2",
+        "port": "audio"
+      }
+    }
+  ]
+}

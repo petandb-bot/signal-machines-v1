@@ -6,7 +6,7 @@ A tiny modular playground for sound, chance and happy accidents.
 
 Connect little machines. Make strange sounds. See what happens.
 
-78 modules, 20 curated starting patches, snapshots and stereo WAV / AIFF recording. FOUND/CUTS and LOOP import WAV, PCM AIFF and browser-decodable audio including MP3 and M4A. OUTPUT offers an optional CLEAN 5 Hz DC filter; CLASSIC remains the unchanged default. Runs in your browser. No account or backend needed.
+79 modules, 20 curated starting patches, snapshots and stereo WAV / AIFF recording. FOUND/CUTS and LOOP import WAV, PCM AIFF and browser-decodable audio including MP3 and M4A. OUTPUT offers an optional CLEAN 5 Hz DC filter; CLASSIC remains the unchanged default. Runs in your browser. No account or backend needed.
 
 An old-computer face for a living sound circuit: green text, small pixel windows and a handful of signal colors.
 
@@ -159,3 +159,7 @@ Four optional multi-output JSON studies are in [`public/presets/secret-mechanism
 The production compiler uses five sample-equivalent implementations of NERVE, TIDE, FERAL, LEVEL and JUMP. Their prior sources remain immutable reference implementations for the historical hash guards and direct sample/event/telemetry A/B tests. Only invariant results are cached: continuous CV, state evolution, smoothing, sample rate and FERAL's four substeps are unchanged. The new tests exercise 44.1/48/96 kHz, automation, resets and triggers; actual browser performance is not guaranteed by offline equivalence.
 
 ABSENCE learns expected event spacing and reacts to a missing event, with a bounded number of responses during prolonged silence. DISTANT RELATIVES produces two clocks that drift and approach through a seeded coupling law. Both use two visible controls and bounded internal state. Optional multi-output studies are in [`public/presets/secret-time`](public/presets/secret-time/); load them through the patch menu. The curated collection is unchanged.
+
+## Selective Memory
+
+PRIVATE COLLECTION is a fixed eight-slot associative CV memory. On TRIG it recalls an older VALUE by similarity to KEY, then considers collecting the new association. It is not a sample recorder; the recalled value can control a sampler or any other CV input. RESET clears runtime associations. AFTERTHOUGHT gains KEEP (two protected slots), INDIFFERENCE gains CADENCE (relative intervals and direction), and MISUNDERSTANDING gains FIXATION (temporary refusal to learn while recalling a complete phrase). ORIGINAL remains the default; existing ports and JSON are unchanged. Reset or reload to start a fresh experience when changing behavior. Three optional multi-output studies live in [`public/presets/selective-memory`](public/presets/selective-memory/). No existing audio DSP, preset gain, or recording changes.
