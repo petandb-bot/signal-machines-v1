@@ -18,7 +18,7 @@ A tiny modular playground for sound, chance and happy accidents.
 
 ## Presets
 
-28 playable presets are grouped by musical behavior. The original 20 retain their calibrated gains and identities. Eight featured studies add evolving melody, selective memory, transmission and reverse textures. Saved user patches take precedence over the default.
+28 playable presets are grouped by musical behavior. The original 20 retain their relative calibrated gains and identities, with a gentle 0.9× final OUTPUT trim applied to all 28 choices. Eight featured studies add evolving melody, selective memory, transmission and reverse textures. Saved user patches take precedence over the default.
 
 The [preset directory guide](presets/README.md) describes the authoring sources, research archives and generated downloads. Published JSON downloads retain their previous URLs.
 

@@ -49,3 +49,12 @@ export function calibratePreset(id:string,patch:Patch):Patch{
   }
   return parsePatch(JSON.stringify(patch));
 }
+
+/** Gentle final trim for the built-in library only: -0.915 dB per OUTPUT.
+ * Do not apply on JSON imports, saved sessions, snapshots or empty user patches.
+ */
+export const PRESET_OUTPUT_TRIM=0.9;
+export function trimPresetOutput(patch:Patch):Patch{
+  for(const module of patch.modules)if(module.type==='OUTPUT')module.params.level*=PRESET_OUTPUT_TRIM;
+  return patch;
+}
