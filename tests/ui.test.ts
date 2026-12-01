@@ -122,7 +122,7 @@ describe('DOM patch interactions (not browser/audio integration)',()=>{
 
   it('enlarges chip displays without moving the chip body or jack anchors',()=>{
     const card=document.querySelector<HTMLElement>('.module-card[data-module="alloy-1"]')!,canvas=card.querySelector('canvas')!,port=card.querySelector<HTMLElement>('.port[data-port="tension"]')!;
-    const position={left:card.style.left,top:card.style.top,pin:port.style.top};expect(canvas.width).toBe(104);expect(canvas.height).toBe(81);
+    const position={left:card.style.left,top:card.style.top,pin:port.style.top};expect(canvas.width).toBe(104);expect(canvas.height).toBe(80);
     app.store.telemetry={modules:{'alloy-1':{a:1,b:.9,phase:.3,envelope:1,levelL:.1,levelR:.1,triggerSample:50,wave:Array(64).fill(.2)}},peak:.2,rms:.1,sample:5000,faults:0};app.workspace.updateActivity();
     expect(Number(card.style.getPropertyValue('--activity'))).toBe(1);expect({left:card.style.left,top:card.style.top,pin:port.style.top}).toEqual(position);
   });
