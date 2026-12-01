@@ -1,0 +1,288 @@
+{
+  "version": 1,
+  "layout": 2,
+  "name": "CONTACT UNDER PRESSURE",
+  "bpm": 91,
+  "master": 0.68,
+  "seed": 2026120101,
+  "modules": [
+    {
+      "id": "tide",
+      "type": "TIDE",
+      "x": 16,
+      "y": 16,
+      "seed": 2026120101,
+      "character": "METAL",
+      "params": {
+        "flow": 0.55,
+        "range": 0.55
+      }
+    },
+    {
+      "id": "clock",
+      "type": "PULSE",
+      "x": 16,
+      "y": 192,
+      "seed": 2026128020,
+      "character": "METAL",
+      "params": {
+        "rate": 0.5,
+        "irregular": 0.38
+      }
+    },
+    {
+      "id": "choice",
+      "type": "CHANCE",
+      "x": 192,
+      "y": 192,
+      "seed": 2026135939,
+      "character": "METAL",
+      "params": {
+        "density": 0.47,
+        "recall": 0.69
+      },
+      "mode": "LOW"
+    },
+    {
+      "id": "contact",
+      "type": "SPECIMEN",
+      "x": 368,
+      "y": 16,
+      "seed": 2026143858,
+      "character": "METAL",
+      "params": {
+        "tune": 0.48,
+        "scan": 0.43
+      },
+      "mode": "CONTACT"
+    },
+    {
+      "id": "feral",
+      "type": "FERAL",
+      "x": 544,
+      "y": 16,
+      "seed": 2026151777,
+      "character": "METAL",
+      "params": {
+        "tune": 0.28,
+        "chaos": 0.61
+      }
+    },
+    {
+      "id": "gate",
+      "type": "LPG",
+      "x": 720,
+      "y": 16,
+      "seed": 2026159696,
+      "character": "METAL",
+      "params": {
+        "bite": 0.79,
+        "decay": 0.64
+      }
+    },
+    {
+      "id": "out1",
+      "type": "OUTPUT",
+      "x": 896,
+      "y": 16,
+      "seed": 2026167615,
+      "character": "METAL",
+      "params": {
+        "level": 0.65
+      }
+    },
+    {
+      "id": "strain",
+      "type": "SPECIMEN",
+      "x": 368,
+      "y": 368,
+      "seed": 2026175534,
+      "character": "METAL",
+      "params": {
+        "tune": 0.27,
+        "scan": 0.62
+      },
+      "mode": "STRAIN"
+    },
+    {
+      "id": "burn",
+      "type": "CAUSTIC",
+      "x": 544,
+      "y": 368,
+      "seed": 2026183453,
+      "character": "METAL",
+      "params": {
+        "burn": 0.65,
+        "starve": 0.43
+      }
+    },
+    {
+      "id": "shape",
+      "type": "LPG",
+      "x": 720,
+      "y": 368,
+      "seed": 2026191372,
+      "character": "METAL",
+      "params": {
+        "bite": 0.72,
+        "decay": 0.68
+      }
+    },
+    {
+      "id": "out2",
+      "type": "OUTPUT",
+      "x": 896,
+      "y": 368,
+      "seed": 2026199291,
+      "character": "METAL",
+      "params": {
+        "level": 0.71
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "wire-1",
+      "from": {
+        "module": "clock",
+        "port": "trigger"
+      },
+      "to": {
+        "module": "choice",
+        "port": "clock"
+      }
+    },
+    {
+      "id": "wire-2",
+      "from": {
+        "module": "choice",
+        "port": "pitch"
+      },
+      "to": {
+        "module": "contact",
+        "port": "pitch"
+      }
+    },
+    {
+      "id": "wire-3",
+      "from": {
+        "module": "tide",
+        "port": "drift"
+      },
+      "to": {
+        "module": "contact",
+        "port": "scan"
+      }
+    },
+    {
+      "id": "wire-4",
+      "from": {
+        "module": "contact",
+        "port": "audio"
+      },
+      "to": {
+        "module": "feral",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-5",
+      "from": {
+        "module": "choice",
+        "port": "a"
+      },
+      "to": {
+        "module": "feral",
+        "port": "kick"
+      }
+    },
+    {
+      "id": "wire-6",
+      "from": {
+        "module": "choice",
+        "port": "a"
+      },
+      "to": {
+        "module": "gate",
+        "port": "strike"
+      }
+    },
+    {
+      "id": "wire-7",
+      "from": {
+        "module": "feral",
+        "port": "audio"
+      },
+      "to": {
+        "module": "gate",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-8",
+      "from": {
+        "module": "gate",
+        "port": "audio"
+      },
+      "to": {
+        "module": "out1",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-9",
+      "from": {
+        "module": "tide",
+        "port": "tide"
+      },
+      "to": {
+        "module": "strain",
+        "port": "scan"
+      }
+    },
+    {
+      "id": "wire-10",
+      "from": {
+        "module": "strain",
+        "port": "audio"
+      },
+      "to": {
+        "module": "burn",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-11",
+      "from": {
+        "module": "burn",
+        "port": "audio"
+      },
+      "to": {
+        "module": "shape",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-12",
+      "from": {
+        "module": "choice",
+        "port": "b"
+      },
+      "to": {
+        "module": "shape",
+        "port": "strike"
+      }
+    },
+    {
+      "id": "wire-13",
+      "from": {
+        "module": "shape",
+        "port": "audio"
+      },
+      "to": {
+        "module": "out2",
+        "port": "audio"
+      }
+    }
+  ]
+}
