@@ -1,0 +1,449 @@
+{
+  "version": 1,
+  "layout": 2,
+  "name": "UNRECEIVED SPECTRUM",
+  "bpm": 73,
+  "master": 0.68,
+  "seed": 2026120102,
+  "modules": [
+    {
+      "id": "p",
+      "type": "PHRASE",
+      "x": 16,
+      "y": 16,
+      "seed": 2026120102,
+      "character": "METAL",
+      "params": {
+        "rate": 0.5,
+        "variation": 0.06
+      },
+      "mode": "16",
+      "phrase": {
+        "steps": [
+          {
+            "pitch": 0,
+            "length": 0.86,
+            "velocity": 0.78,
+            "rest": false
+          },
+          {
+            "pitch": 7,
+            "length": 0.86,
+            "velocity": 0.78,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.86,
+            "velocity": 0.78,
+            "rest": true
+          },
+          {
+            "pitch": -2,
+            "length": 0.86,
+            "velocity": 0.78,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.86,
+            "velocity": 0.78,
+            "rest": true
+          },
+          {
+            "pitch": 3,
+            "length": 0.86,
+            "velocity": 0.78,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.86,
+            "velocity": 0.78,
+            "rest": true
+          },
+          {
+            "pitch": 10,
+            "length": 0.86,
+            "velocity": 0.78,
+            "rest": false
+          },
+          {
+            "pitch": 5,
+            "length": 0.86,
+            "velocity": 0.78,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.86,
+            "velocity": 0.78,
+            "rest": true
+          },
+          {
+            "pitch": 0,
+            "length": 0.86,
+            "velocity": 0.78,
+            "rest": true
+          },
+          {
+            "pitch": 7,
+            "length": 0.86,
+            "velocity": 0.78,
+            "rest": false
+          },
+          {
+            "pitch": -2,
+            "length": 0.86,
+            "velocity": 0.78,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.86,
+            "velocity": 0.78,
+            "rest": true
+          },
+          {
+            "pitch": 3,
+            "length": 0.86,
+            "velocity": 0.78,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.86,
+            "velocity": 0.78,
+            "rest": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "electrode",
+      "type": "SPECIMEN",
+      "x": 192,
+      "y": 16,
+      "seed": 2026128021,
+      "character": "METAL",
+      "params": {
+        "tune": 0.72,
+        "scan": 0.45
+      },
+      "mode": "ELECTROLYTE"
+    },
+    {
+      "id": "op",
+      "type": "OPERATOR",
+      "x": 368,
+      "y": 16,
+      "seed": 2026135940,
+      "character": "METAL",
+      "params": {
+        "tune": 0.46,
+        "depth": 0.61
+      }
+    },
+    {
+      "id": "gate",
+      "type": "LPG",
+      "x": 544,
+      "y": 16,
+      "seed": 2026143859,
+      "character": "METAL",
+      "params": {
+        "bite": 0.66,
+        "decay": 0.8
+      }
+    },
+    {
+      "id": "out1",
+      "type": "OUTPUT",
+      "x": 720,
+      "y": 16,
+      "seed": 2026151778,
+      "character": "METAL",
+      "params": {
+        "level": 0.72
+      }
+    },
+    {
+      "id": "tide",
+      "type": "TIDE",
+      "x": 16,
+      "y": 192,
+      "seed": 2026159697,
+      "character": "METAL",
+      "params": {
+        "flow": 0.43,
+        "range": 0.57
+      }
+    },
+    {
+      "id": "residue",
+      "type": "SPECIMEN",
+      "x": 192,
+      "y": 192,
+      "seed": 2026167616,
+      "character": "METAL",
+      "params": {
+        "tune": 0.67,
+        "scan": 0.55
+      },
+      "mode": "RESIDUE"
+    },
+    {
+      "id": "ring",
+      "type": "RING",
+      "x": 368,
+      "y": 192,
+      "seed": 2026175535,
+      "character": "METAL",
+      "params": {
+        "rate": 0.42,
+        "mix": 0.92
+      }
+    },
+    {
+      "id": "gate2",
+      "type": "LPG",
+      "x": 544,
+      "y": 192,
+      "seed": 2026183454,
+      "character": "METAL",
+      "params": {
+        "bite": 0.72,
+        "decay": 0.69
+      }
+    },
+    {
+      "id": "out2",
+      "type": "OUTPUT",
+      "x": 720,
+      "y": 192,
+      "seed": 2026191373,
+      "character": "METAL",
+      "params": {
+        "level": 0.68
+      }
+    },
+    {
+      "id": "clock",
+      "type": "PULSE",
+      "x": 16,
+      "y": 368,
+      "seed": 2026199292,
+      "character": "METAL",
+      "params": {
+        "rate": 0.16666666666666666,
+        "irregular": 0.63
+      }
+    },
+    {
+      "id": "sample",
+      "type": "CUTS",
+      "x": 192,
+      "y": 368,
+      "seed": 2026207211,
+      "character": "METAL",
+      "params": {
+        "sparse": 0.75,
+        "change": 0.51
+      },
+      "sample": "builtin:wire"
+    },
+    {
+      "id": "reverse",
+      "type": "REVERSE",
+      "x": 368,
+      "y": 368,
+      "seed": 2026215130,
+      "character": "METAL",
+      "params": {
+        "span": 0.65,
+        "speed": 0.43,
+        "mix": 0.83,
+        "edge": 0.55
+      },
+      "mode": "REVERSE"
+    },
+    {
+      "id": "out3",
+      "type": "OUTPUT",
+      "x": 720,
+      "y": 368,
+      "seed": 2026223049,
+      "character": "METAL",
+      "params": {
+        "level": 0.71
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "wire-1",
+      "from": {
+        "module": "p",
+        "port": "pitch"
+      },
+      "to": {
+        "module": "op",
+        "port": "pitch"
+      }
+    },
+    {
+      "id": "wire-2",
+      "from": {
+        "module": "electrode",
+        "port": "audio"
+      },
+      "to": {
+        "module": "op",
+        "port": "mod"
+      }
+    },
+    {
+      "id": "wire-3",
+      "from": {
+        "module": "tide",
+        "port": "drift"
+      },
+      "to": {
+        "module": "electrode",
+        "port": "scan"
+      }
+    },
+    {
+      "id": "wire-4",
+      "from": {
+        "module": "op",
+        "port": "audio"
+      },
+      "to": {
+        "module": "gate",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-5",
+      "from": {
+        "module": "p",
+        "port": "gate"
+      },
+      "to": {
+        "module": "gate",
+        "port": "strike"
+      }
+    },
+    {
+      "id": "wire-6",
+      "from": {
+        "module": "gate",
+        "port": "audio"
+      },
+      "to": {
+        "module": "out1",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-7",
+      "from": {
+        "module": "tide",
+        "port": "tide"
+      },
+      "to": {
+        "module": "residue",
+        "port": "scan"
+      }
+    },
+    {
+      "id": "wire-8",
+      "from": {
+        "module": "residue",
+        "port": "audio"
+      },
+      "to": {
+        "module": "ring",
+        "port": "a"
+      }
+    },
+    {
+      "id": "wire-9",
+      "from": {
+        "module": "electrode",
+        "port": "audio"
+      },
+      "to": {
+        "module": "ring",
+        "port": "b"
+      }
+    },
+    {
+      "id": "wire-10",
+      "from": {
+        "module": "clock",
+        "port": "trigger"
+      },
+      "to": {
+        "module": "gate2",
+        "port": "strike"
+      }
+    },
+    {
+      "id": "wire-11",
+      "from": {
+        "module": "ring",
+        "port": "audio"
+      },
+      "to": {
+        "module": "gate2",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-12",
+      "from": {
+        "module": "gate2",
+        "port": "audio"
+      },
+      "to": {
+        "module": "out2",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-13",
+      "from": {
+        "module": "clock",
+        "port": "trigger"
+      },
+      "to": {
+        "module": "sample",
+        "port": "trigger"
+      }
+    },
+    {
+      "id": "wire-14",
+      "from": {
+        "module": "sample",
+        "port": "audio"
+      },
+      "to": {
+        "module": "reverse",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-15",
+      "from": {
+        "module": "reverse",
+        "port": "audio"
+      },
+      "to": {
+        "module": "out3",
+        "port": "audio"
+      }
+    }
+  ]
+}

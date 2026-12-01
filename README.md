@@ -4,7 +4,7 @@
 
 A tiny modular playground for sound, chance and happy accidents.
 
-80 small machines. 28 starting patches. Connect sound, time, memory and chance in a browser.
+81 small machines. 28 starting patches. Connect sound, time, memory and chance in a browser.
 
 [Open Signal Machines](https://petandb-bot.github.io/signal-machines-v1/)
 
@@ -51,3 +51,7 @@ npm run verify:build
 The build generates public preset JSON, listening examples and the source archive. Generated files are not authoring sources. GitHub Actions verifies pull requests and deploys main to Pages. [GitHub setup](docs/GITHUB.md) · [Verification](VERIFICATION.md)
 
 MIT licensed. [Third-party notices](THIRD_PARTY_NOTICES.md)
+
+## SPECIMEN
+
+Six families of modeled non-musical voltage fragments, sixteen frames each: PHLOEM, SLOW WAVE, CONTACT, ELECTROLYTE, STRAIN and RESIDUE. Synthetic abstractions, not measured recordings. SCAN moves between related frames; TUNE sets frequency. TRACE provides the signed waveform for control in WIDE mode. Shared precomputed band-limited tables, short mode/reset crossfades and a bounded seeded drift. See [technical notes](docs/SPECIMEN.md) and [optional studies](presets/research/specimen/).

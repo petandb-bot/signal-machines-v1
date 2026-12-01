@@ -1,0 +1,23 @@
+[
+  {
+    "file": "01-voltage-without-an-instrument.json",
+    "name": "VOLTAGE WITHOUT AN INSTRUMENT",
+    "description": "Two plant-inspired waveform families in separated phrases, slow scanning and distinct reflections.",
+    "modules": 11,
+    "outputs": 2
+  },
+  {
+    "file": "02-contact-under-pressure.json",
+    "name": "CONTACT UNDER PRESSURE",
+    "description": "Contact fragments excite nonlinear material; a separate strain voice forms a rough but sparse ground.",
+    "modules": 11,
+    "outputs": 2
+  },
+  {
+    "file": "03-unreceived-spectrum.json",
+    "name": "UNRECEIVED SPECTRUM",
+    "description": "Electrode-derived phase modulation, a drifting receiver signal and sample fragments that return in reverse.",
+    "modules": 14,
+    "outputs": 3
+  }
+]

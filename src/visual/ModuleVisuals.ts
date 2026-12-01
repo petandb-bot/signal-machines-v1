@@ -18,7 +18,18 @@ export function drawModule(g:p5.Graphics,type:ModuleType,t?:ModuleTelemetry,live
   g.fill(INK.frame);
   for(let x=4;x<4+Math.round((W-8)*motion.activity);x+=4){point(g,x,2);point(g,W-5-x,H-3);}
   g.push();g.translate(motion.dx,motion.dy);g.fill(color);
-  if(type==='CONTAGION'){
+  if(type==='SPECIMEN'){
+    const trace=t.curve??t.wave;
+    g.fill(INK.green);for(let x=7;x<W-7;x+=3)point(g,x,39);
+    g.fill(color);
+    for(let x=7;x<W-7;x++){
+      const at=(x-7)/(W-14),v=trace[Math.min(trace.length-1,Math.floor(at*trace.length))]??0;
+      point(g,x,39-clamp(v,-1,1)*28,2);
+    }
+    g.fill(INK.cyan);point(g,7+clamp(t.phase,0,1)*(W-14),66,3);
+    for(let i=0;i<16;i++){g.fill(i===Math.round(clamp(t.a,0,1)*15)?color:INK.green);g.rect(8+i*5.5,72,3,5);}
+    g.fill(INK.amber);g.rect(8,7,Math.round(clamp(t.b,0,1)*87)+2,2);
+  }else if(type==='CONTAGION'){
     const strength=clamp(t.a,0,1),dose=clamp(t.b,0,1),stage=clamp(t.phase,0,1),trace=t.bands??[];
     for(let i=0;i<4;i++){
       const x=12+i*22,h=5+Math.round(clamp(trace[i]??0,0,1)*19);
