@@ -144,7 +144,7 @@ input[type=range]::-moz-range-thumb {
   background: color-mix(in srgb, var(--module-color) 16%, var(--raised));
   box-shadow: inset 0 1px 0 var(--case-light), inset 0 -1px 0 var(--case-rim); pointer-events: none;
 }
-.module-header h2 { font-family: var(--font-pixel); font-size: 16px; line-height: 1; letter-spacing: 0; font-weight: 400; color: var(--module-color); min-width: 0; white-space: nowrap; overflow: hidden; }
+.module-header h2 { font-family: var(--font-pixel); font-size: 16px; line-height: 1; letter-spacing: 0; font-weight: 400; color: var(--module-color); flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .chip-symbol { width: 11px; flex: none; color: var(--module-color); font-size: 11px; line-height: 1; text-align: center; overflow: hidden; }
 .module-led { width: 3px; height: 5px; background: var(--module-color); box-shadow: 0 0 0 1px var(--display); opacity: var(--activity, .12); margin-left: auto; flex: none; transition: opacity .12s linear; }
 .module-visual {
@@ -196,18 +196,18 @@ input[type=range]::-moz-range-thumb {
 }
 .panel-top button { border: 0; border-left: 1px solid var(--line); font-family: 'DM Mono', monospace; font-size: 23px; height: 44px; width: 44px; flex: none; }
 .library { width: 560px; }
-.module-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; padding: 0 10px 10px; }
+.module-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 78px), 1fr)); gap: 6px; padding: 0 10px 10px; }
 .library-module {
   display: flex; align-items: center; flex-direction: column; justify-content: center;
-  gap: 7px; min-height: 85px; padding: 10px 3px; border: 1px solid var(--line);
+  gap: 7px; min-width: 0; min-height: 85px; padding: 10px 3px; border: 1px solid var(--line);
   border-top: 2px solid var(--module-color); border-radius: 3px;
   background: color-mix(in srgb, var(--module-color) 8%, var(--surface));
   box-shadow: inset 1px 1px 0 var(--line), inset -1px -2px 0 var(--background); text-align: center;
 }
 .library-module:hover { border-color: var(--module-color); }
 .library-icon { font-family: monospace; font-size: 21px; color: var(--module-color); height: 23px; }
-.library-module strong { font-family: var(--font-pixel); font-size: 14px; line-height: 1.15; letter-spacing: .1px; font-weight: 400; color: var(--module-color); }
-.library-subtitle { font-size: 9px; line-height: 1.5; color: var(--muted); }
+.library-module strong { display: block; width: 100%; min-width: 0; max-width: 100%; overflow-wrap: anywhere; font-family: var(--font-pixel); font-size: 14px; line-height: 1.15; letter-spacing: .1px; font-weight: 400; color: var(--module-color); }
+.library-subtitle { width: 100%; min-width: 0; max-width: 100%; overflow-wrap: anywhere; font-size: 9px; line-height: 1.5; color: var(--muted); }
 .library-heading { font-size: 11px; font-weight: 400; color: var(--muted); margin: 14px 12px 9px; letter-spacing: .6px; text-transform: uppercase; }
 .library-heading:before { content: '+ '; color: var(--green); }
 .library-section + .library-section { border-top: 1px solid var(--line); }
@@ -223,7 +223,7 @@ input[type=range]::-moz-range-thumb {
   gap: 0 4px; min-height: 44px; position: sticky; top: 0; background: var(--raised); z-index: 4;
   margin: 0 -16px 12px; padding: 0 3px 0 12px; border-bottom: 1px solid var(--dim);
 }
-.editor-top h2 { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-pixel); font-size: 24px; font-weight: 400; letter-spacing: 0; color: var(--module-color, var(--green)); }
+.editor-top h2 { flex: 1; min-width: 0; overflow-wrap: anywhere; white-space: normal; padding: 5px 0; font-family: var(--font-pixel); font-size: 24px; line-height: 1.1; font-weight: 400; letter-spacing: 0; color: var(--module-color, var(--green)); }
 .editor-top button { border: 0; font-size: 23px; width: 44px; height: 44px; }
 .editor-actions { display: flex; flex: none; gap: 2px; }
 .editor-actions > button { width: 44px; height: 44px; min-width: 44px; min-height: 44px; margin: 0; padding: 10px; display: flex; align-items: center; justify-content: center; }
@@ -393,7 +393,6 @@ input[type=range]::-moz-range-thumb {
   .editor-visual canvas { width: 104px; height: 80px; }
   .editor-ports { clear: both; }
   .library { width: 380px; }
-  .module-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .toast { max-width: calc(100vw - 28px); font-size: 11px; }
 }
 @media (pointer:coarse) { .preset-select { font-size: 16px; } }
