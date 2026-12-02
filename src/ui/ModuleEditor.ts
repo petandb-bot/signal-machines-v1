@@ -25,7 +25,7 @@ export class ModuleEditor {
   constructor(readonly store:StateStore){this.root.setAttribute('aria-label','Module editor');}
   render(){
     this.root.replaceChildren();this.foundControls=undefined;this.loopControls=undefined;this.deleteConfirmation=undefined;this.deleteTrigger=undefined;const module=this.store.patch.modules.find(m=>m.id===this.store.selectedModule);
-    const heading=element('div','editor-top'),actions=element('div','editor-actions');heading.append(element('h2','',module?.type??'CABLE'),actions);
+    const heading=element('div','editor-top'),actions=element('div','editor-actions'),name=element('h2','',module?.type??'CABLE');name.title=module?.type??'CABLE';heading.append(name,actions);
     if(module){const trash=button('','Delete selected module and its cables',()=>this.confirmDelete(module,heading),'module-trash');trash.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/></svg>';trash.setAttribute('aria-expanded','false');this.deleteTrigger=trash;actions.append(trash);}
     actions.append(button('×','Close editor',()=>this.onClose()));this.root.append(heading);
     if(!module){

@@ -6,6 +6,8 @@ import {version} from '../package.json';
 import {metalDrift,PLAYABLE_PRESETS,splitOrbits} from '../src/state/presets';
 import { AppController } from '../src/app/AppController';
 import { connect } from '../src/graph/PatchGraph';
+import {MODULE_TYPES} from '../src/graph/definitions';
+import {compactModuleLabel} from '../src/ui/ModuleLabels';
 vi.stubGlobal('ResizeObserver',class{observe(){}disconnect(){}});
 vi.stubGlobal('requestAnimationFrame',(callback:FrameRequestCallback)=>{callback(0);return 0;});
 HTMLElement.prototype.setPointerCapture=()=>{};HTMLElement.prototype.hasPointerCapture=()=>false;
@@ -17,6 +19,34 @@ describe('DOM patch interactions (not browser/audio integration)',()=>{
     const link=document.querySelector<HTMLAnchorElement>('.source-download')!;
     expect(link.download).toBe(`signal-machines-v${version}.zip`);
     expect(link.getAttribute('href')).toBe(`./downloads/${link.download}`);
+  });
+  it('keeps compact library labels unique and canonical names accessible',()=>{
+    const labels=MODULE_TYPES.map(compactModuleLabel);
+    expect(new Set(labels).size).toBe(MODULE_TYPES.length);
+    expect(labels.every(label=>label.length<=10)).toBe(true);
+    for(const type of MODULE_TYPES){
+      const tile=document.querySelector<HTMLButtonElement>(`[aria-label="Add ${type} module"]`)!;
+      expect(tile.querySelector('strong')!.textContent).toBe(compactModuleLabel(type));
+      expect(tile.title).toBe(type);
+    }
+  });
+  it.each([
+    ['PRIVATE COLLECTION','PRIV.COLL'],
+    ['AFTERTHOUGHT','AFTERTH.'],
+    ['INDIFFERENCE','INDIFF.'],
+    ['MISUNDERSTANDING','MISUND.'],
+    ['DISTANT RELATIVES','DIST. REL'],
+  ] as const)('uses the compact %s label without changing its saved type or geometry',(type,label)=>{
+    document.querySelector<HTMLButtonElement>(`[aria-label="Add ${type} module"]`)!.click();
+    const id=app.store.selectedModule!,module=app.store.patch.modules.find(m=>m.id===id)!;
+    expect(module.type).toBe(type);
+    const card=document.querySelector<HTMLElement>(`.module-card[data-module="${id}"]`)!;
+    expect(card.querySelector('.module-header h2')!.textContent).toBe(label);
+    expect(card.title).toBe(type);
+    expect(card.querySelector('canvas')!.width).toBe(104);
+    expect(card.querySelector('canvas')!.height).toBe(80);
+    card.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
+    expect(document.querySelector('.editor-top h2')!.textContent).toBe(type);
   });
   it('adds and deletes independent instances using the actual library and editor',()=>{
     document.querySelector<HTMLButtonElement>('[aria-label="Add a module"]')!.click();
