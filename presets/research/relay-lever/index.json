@@ -1,0 +1,16 @@
+[
+  {
+    "file": "01-the-room-changes-its-rules.json",
+    "name": "THE ROOM CHANGES ITS RULES",
+    "description": "Four counted scenes shift a melodic specimen and a metallic voice from sparse to overlapping time.",
+    "modules": 12,
+    "outputs": 2
+  },
+  {
+    "file": "02-the-line-between-two-signals.json",
+    "name": "THE LINE BETWEEN TWO SIGNALS",
+    "description": "The product of two authored curves decides pitch, spectral motion and resonant strikes.",
+    "modules": 9,
+    "outputs": 2
+  }
+]

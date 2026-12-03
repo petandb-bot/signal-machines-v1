@@ -18,7 +18,25 @@ export function drawModule(g:p5.Graphics,type:ModuleType,t?:ModuleTelemetry,live
   g.fill(INK.frame);
   for(let x=4;x<4+Math.round((W-8)*motion.activity);x+=4){point(g,x,2);point(g,W-5-x,H-3);}
   g.push();g.translate(motion.dx,motion.dy);g.fill(color);
-  if(type==='SPECIMEN'){
+  if(type==='RELAY'){
+    const stage=Math.round(clamp(t.phase,0,1)*3),progress=clamp(t.bands?.[0]??0,0,1),fade=clamp(t.bands?.[1]??0,0,1);
+    for(let i=0;i<4;i++){
+      const x=8+i*23;g.fill(i===stage?color:INK.grid);g.rect(x,12,18,14);
+      g.fill(INK.amber);g.rect(x,30,18,2);
+    }
+    g.fill(color);g.rect(8,38,Math.round(progress*87)+1,3);
+    g.fill(INK.cyan);g.rect(8,48,Math.round(clamp(t.a,0,1)*87)+1,5);
+    g.fill(INK.purple);g.rect(8,60,Math.round(clamp(t.b,0,1)*87)+1,5);
+    g.fill(color);point(g,8+fade*87,73,3);
+  }else if(type==='LEVER'){
+    g.fill(INK.green);for(let x=7;x<98;x+=4)point(g,x,39);
+    g.fill(INK.cyan);point(g,52+clamp(t.a,-1,1)*43,15,4);
+    g.fill(color);const v=clamp(t.b,-1,1),x=52+v*43;
+    g.rect(Math.min(52,x),27,Math.abs(x-52)+1,5);
+    wave(g,t,50,18,13,2);
+    g.fill(INK.amber);point(g,52-v*43,72,4);
+    if(t.phase>.5){g.fill(color);point(g,92,9,4);}
+  }else if(type==='SPECIMEN'){
     const trace=t.curve??t.wave;
     g.fill(INK.green);for(let x=7;x<W-7;x+=3)point(g,x,39);
     g.fill(color);

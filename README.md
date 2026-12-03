@@ -4,7 +4,7 @@
 
 A tiny modular playground for sound, chance and happy accidents.
 
-81 small machines. 28 starting patches. Connect sound, time, memory and chance in a browser.
+83 small machines. 28 starting patches. Connect sound, time, memory and chance in a browser.
 
 [Open Signal Machines](https://petandb-bot.github.io/signal-machines-v1/)
 
@@ -55,3 +55,7 @@ MIT licensed. [Third-party notices](THIRD_PARTY_NOTICES.md)
 ## SPECIMEN
 
 Six families of modeled non-musical voltage fragments, sixteen frames each: PHLOEM, SLOW WAVE, CONTACT, ELECTROLYTE, STRAIN and RESIDUE. Synthetic abstractions, not measured recordings. SCAN moves between related frames; TUNE sets frequency. TRACE provides the signed waveform for control in WIDE mode. Shared precomputed band-limited tables, short mode/reset crossfades and a bounded seeded drift. See [technical notes](docs/SPECIMEN.md) and [optional studies](presets/research/specimen/).
+
+## RELAY & LEVER
+
+RELAY changes four scenes on counted or immediate events, with three smoothly transitioning CV outputs. LEVER scales, offsets, combines and inverts control voltages; a hysteretic CROSS output marks rising zero crossings. See [Phase 2 studies](docs/RELAY_LEVER.md). Existing patches and the 28 menu choices are unchanged.

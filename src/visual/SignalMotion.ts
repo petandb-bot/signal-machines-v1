@@ -8,7 +8,7 @@ export function signalMotion(type:ModuleType,t?:ModuleTelemetry,lively=true){
   for(const n of t.wave){if(Number.isFinite(n)){energy+=n*n;count++;}}
   const rms=Math.sqrt(energy/Math.max(1,count));
   let activity=Math.max(unit(t.envelope*1.8),unit(rms*8));
-  if(type==='PULSE'||type==='BRANCH'||type==='SHAPE'||type==='CHANCE'||type==='WEFT')activity=unit(t.envelope);
+  if(type==='RELAY'||type==='LEVER'||type==='PULSE'||type==='BRANCH'||type==='SHAPE'||type==='CHANCE'||type==='WEFT')activity=unit(t.envelope);
   else if(type==='QUANTIZE'||type==='SLEW')activity=unit(t.envelope);
   else if(type==='EDGE')activity=Math.max(unit(t.envelope),unit(t.a));
   else if(type==='TOUCH')activity=Math.max(unit(t.envelope),unit(Math.hypot(t.a,t.b)*.7));
