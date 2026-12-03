@@ -1,3 +1,4 @@
+import {addressSeconds} from '../audio/modules/Address';
 import {relaySpan,relayFadeSeconds} from '../audio/modules/Relay';
 import {leverGain,leverOffset} from '../audio/modules/Lever';
 import {crushBits} from '../audio/modules/Crush';
@@ -12,6 +13,8 @@ export function button(text: string, title: string, action: () => void, classNam
   const el = element('button', className, text); el.type = 'button'; el.title = title; el.setAttribute('aria-label',title); el.addEventListener('click',action); return el;
 }
 export function formatParameter(module: ModuleState, id: string, value: number) {
+  if(module.type==='ADDRESS'&&id==='position')return `${Math.round(value*100)}%`;
+  if(module.type==='ADDRESS'&&id==='length')return `${addressSeconds(value).toFixed(3)} s`;
   if(module.type==='RELAY'&&id==='span')return `${relaySpan(value)} events`;
   if(module.type==='RELAY'&&id==='fade')return `${relayFadeSeconds(value).toFixed(2)} s`;
   if(module.type==='LEVER'&&id==='gain')return `${leverGain(value).toFixed(2)}×`;

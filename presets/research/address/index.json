@@ -1,0 +1,14 @@
+[
+  {
+    "file": "01-a-map-of-missing-rooms.json",
+    "name": "A MAP OF MISSING ROOMS",
+    "description": "Counted scenes scan a glass recording while a second, reversed wire recording answers scene changes.",
+    "outputs": 2
+  },
+  {
+    "file": "02-the-same-memory-twice.json",
+    "name": "THE SAME MEMORY TWICE",
+    "description": "A tape slice ends and calls its reverse response; slow address and pitch curves keep changing the material.",
+    "outputs": 2
+  }
+]

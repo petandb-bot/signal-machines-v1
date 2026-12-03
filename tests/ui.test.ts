@@ -116,8 +116,8 @@ describe('DOM patch interactions (not browser/audio integration)',()=>{
     expect(document.querySelector('#app')!.classList.contains('editor-visible')).toBe(false);
 
   });
-  it('exposes 83 grouped modules, twenty preserved and eight featured presets',()=>{
-    expect(document.querySelectorAll('.library-module')).toHaveLength(83);expect(document.querySelector('.brand-name')).toBeNull();expect(document.querySelectorAll('.preset-select option')).toHaveLength(29);expect([...document.querySelectorAll('.preset-select optgroup')].map(g=>g.getAttribute('label'))).toEqual(['Start here','Memory & behavior','Rhythm & fracture','Samples & material','Tone & space']);
+  it('exposes 84 grouped modules, twenty preserved and eight featured presets',()=>{
+    expect(document.querySelectorAll('.library-module')).toHaveLength(84);expect(document.querySelector('.brand-name')).toBeNull();expect(document.querySelectorAll('.preset-select option')).toHaveLength(29);expect([...document.querySelectorAll('.preset-select optgroup')].map(g=>g.getAttribute('label'))).toEqual(['Start here','Memory & behavior','Rhythm & fracture','Samples & material','Tone & space']);
     const selector=document.querySelector<HTMLSelectElement>('.preset-select')!;
     for(const entry of PLAYABLE_PRESETS){selector.value=entry.id;selector.dispatchEvent(new Event('change'));expect(app.store.patch).toEqual(entry.create());}
   });
@@ -219,7 +219,7 @@ describe('DOM patch interactions (not browser/audio integration)',()=>{
   });
 
   it('groups every library choice exactly once without adding search or favourites',()=>{
-    const sections=[...document.querySelectorAll('.library-section')];expect(sections.map(s=>s.querySelector('h3')!.textContent)).toEqual(['Sources','Clocks & patterns','Motion & control','Tone & damage','Space & memory','Routing & output']);const choices=[...document.querySelectorAll('.library-module')].map(b=>b.getAttribute('aria-label'));expect(new Set(choices).size).toBe(83);expect(document.querySelector('.library input')).toBeNull();expect(sections[3].querySelector('[aria-label="Add FUZZ module"]')).not.toBeNull();
+    const sections=[...document.querySelectorAll('.library-section')];expect(sections.map(s=>s.querySelector('h3')!.textContent)).toEqual(['Sources','Clocks & patterns','Motion & control','Tone & damage','Space & memory','Routing & output']);const choices=[...document.querySelectorAll('.library-module')].map(b=>b.getAttribute('aria-label'));expect(new Set(choices).size).toBe(84);expect(document.querySelector('.library input')).toBeNull();expect(sections[3].querySelector('[aria-label="Add FUZZ module"]')).not.toBeNull();
   });
   it('captures a TOUCH path, preserves it with bypass in a snapshot, cancels incomplete strokes and clears explicitly',()=>{
     document.querySelector<HTMLButtonElement>('[aria-label="Add FUZZ module"]')!.click();const fuzz=app.store.selectedModule!;document.querySelector<HTMLElement>(`.module-card[data-module="${fuzz}"]`)!.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));document.querySelector<HTMLButtonElement>('[aria-label="FUZZ bypass"]')!.click();expect(app.store.patch.modules.find(m=>m.id===fuzz)!.bypass).toBe(true);
@@ -365,4 +365,32 @@ describe('opt-in LIVING character controls',()=>{
   document.querySelector<HTMLButtonElement>(`[aria-label="Add ${type} module"]`)!.click();const id=app.store.selectedModule!;document.querySelector<HTMLElement>(`.module-card[data-module="${id}"]`)!.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));expect(document.querySelectorAll('.editor-controls input[type=range]')).toHaveLength(2);
   document.querySelector<HTMLButtonElement>(`[aria-label="${type} LIVING 110 Hz mode"]`)!.click();const p=structuredClone(app.store.patch);expect(p.modules.find(m=>m.id===id)!.mode).toBe('LIVING 110 Hz');const snapshot=app.snapshots.storage.capture(p,'Living');app.store.replace(app.snapshots.storage.recall(snapshot,p));expect(app.store.patch).toEqual(p);
  });
+});
+
+describe('ADDRESS editor and shared sample capacity',()=>{
+  it('opens a source preview, saves a sample reference and REV mode, and exposes manual Play',async()=>{
+    const start=vi.spyOn(app.audio,'start');
+    document.querySelector<HTMLButtonElement>('[aria-label="Add ADDRESS module"]')!.click();
+    const id=app.store.selectedModule!;
+    document.querySelector<HTMLElement>(`.module-card[data-module="${id}"]`)!.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
+    expect(document.querySelectorAll('.editor-controls input[type=range]')).toHaveLength(2);
+    await vi.waitFor(()=>expect(document.querySelector('.found-preview path')!.getAttribute('d')!.length).toBeGreaterThan(20));
+    const source=document.querySelector<HTMLSelectElement>('[aria-label="ADDRESS source"]')!;
+    source.value='builtin:tape';source.dispatchEvent(new Event('change'));
+    document.querySelector<HTMLButtonElement>('[aria-label="ADDRESS REV mode"]')!.click();
+    const m=app.store.patch.modules.find(m=>m.id===id)!;
+    expect(m.sample).toBe('builtin:tape');expect(m.mode).toBe('REV');
+    expect(document.querySelector('[aria-label="Play the selected sample region"]')).not.toBeNull();
+    expect(start).not.toHaveBeenCalled();
+    const p=structuredClone(app.store.patch),snap=app.snapshots.storage.capture(p,'Address tape');
+    app.store.replace(app.snapshots.storage.recall(snap,p));expect(app.store.patch).toEqual(p);
+  });
+  it('caps ADDRESS at two and preserves the shared four-reader limit',()=>{
+    for(const type of ['ADDRESS','ADDRESS','ADDRESS','FOUND','CUTS','FOUND']){
+      document.querySelector<HTMLButtonElement>(`[aria-label="Add ${type} module"]`)!.click();
+    }
+    expect(app.store.patch.modules.filter(m=>m.type==='ADDRESS')).toHaveLength(2);
+    expect(app.store.patch.modules.filter(m=>['ADDRESS','FOUND','CUTS'].includes(m.type))).toHaveLength(4);
+    expect(document.querySelector('.toast')!.textContent).toContain('at most 4 sample');
+  });
 });
