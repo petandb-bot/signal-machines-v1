@@ -1,14 +1,16 @@
 import {analyzeCuts} from './CutsAnalysis';
 import type {CutEvent} from './CutsAnalysis';
 export const FOUND_RATE=24000,FOUND_SECONDS=60,FOUND_BYTES=32_000_000;
-export const MAX_FOUND=2,MAX_CUTS=2,MAX_SAMPLE_ASSETS=MAX_FOUND+MAX_CUTS;
+export const MAX_FOUND=2,MAX_CUTS=2,MAX_ADDRESS=2,MAX_SAMPLE_ASSETS=MAX_FOUND+MAX_CUTS;
 /** One shared capacity check for patch import, graph compile, editor and LOOP copies. */
 export function sampleModuleLimitError(modules:readonly {type:string}[]):string|null{
-  let found=0,cuts=0;
+  let found=0,cuts=0,address=0;
   for(const module of modules){
     if(module.type==='FOUND'&&++found>MAX_FOUND)return 'A patch can contain at most 2 FOUND modules.';
     if(module.type==='CUTS'&&++cuts>MAX_CUTS)return 'A patch can contain at most 2 CUTS modules.';
+    if(module.type==='ADDRESS'&&++address>MAX_ADDRESS)return 'A patch can contain at most 2 ADDRESS modules.';
   }
+  if(found+cuts+address>MAX_SAMPLE_ASSETS)return 'A patch can contain at most 4 sample modules (FOUND, CUTS, ADDRESS).';
   return null;
 }
 export const BUILTINS=['room','rain','machine','wire','glass','tape'] as const;
@@ -74,4 +76,4 @@ export function builtinFound(kind:Builtin):FoundAudio{
   return analyzeFound('builtin:'+kind,kind.toUpperCase()+' · synthetic',left,right);
 }
 
-export const isSampleType=(type:string)=>type==='FOUND'||type==='CUTS';
+export const isSampleType=(type:string)=>type==='FOUND'||type==='CUTS'||type==='ADDRESS';

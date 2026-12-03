@@ -1,0 +1,272 @@
+{
+  "version": 1,
+  "layout": 2,
+  "name": "THE SAME MEMORY TWICE",
+  "bpm": 68,
+  "master": 0.68,
+  "seed": 2026120304,
+  "modules": [
+    {
+      "id": "clock",
+      "type": "PULSE",
+      "x": 16,
+      "y": 16,
+      "seed": 2026120304,
+      "character": "METAL",
+      "params": {
+        "rate": 0.3333333333333333,
+        "irregular": 0.16
+      }
+    },
+    {
+      "id": "curve",
+      "type": "CURVE",
+      "x": 16,
+      "y": 192,
+      "seed": 2026128223,
+      "character": "METAL",
+      "params": {
+        "duration": 0.84,
+        "sync": 0,
+        "steps": 0
+      },
+      "mode": "LOOP",
+      "curve": {
+        "lanes": [
+          {
+            "points": [
+              {
+                "t": 0,
+                "v": 0
+              },
+              {
+                "t": 0.26,
+                "v": 0.73
+              },
+              {
+                "t": 0.51,
+                "v": 0.18
+              },
+              {
+                "t": 0.77,
+                "v": 1
+              },
+              {
+                "t": 1,
+                "v": 0
+              }
+            ]
+          },
+          {
+            "points": [
+              {
+                "t": 0,
+                "v": 0
+              },
+              {
+                "t": 0.33,
+                "v": -0.25
+              },
+              {
+                "t": 0.65,
+                "v": 0.25
+              },
+              {
+                "t": 1,
+                "v": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "a",
+      "type": "ADDRESS",
+      "x": 192,
+      "y": 16,
+      "seed": 2026136142,
+      "character": "METAL",
+      "params": {
+        "position": 0,
+        "length": 0.6
+      },
+      "sample": "builtin:tape",
+      "mode": "FWD"
+    },
+    {
+      "id": "b",
+      "type": "ADDRESS",
+      "x": 368,
+      "y": 192,
+      "seed": 2026144061,
+      "character": "METAL",
+      "params": {
+        "position": 0,
+        "length": 0.57
+      },
+      "sample": "builtin:tape",
+      "mode": "REV"
+    },
+    {
+      "id": "level-a",
+      "type": "LEVEL",
+      "x": 368,
+      "y": 16,
+      "seed": 2026151980,
+      "character": "METAL",
+      "params": {
+        "boost": 0.48,
+        "comp": 0.02
+      }
+    },
+    {
+      "id": "level-b",
+      "type": "LEVEL",
+      "x": 544,
+      "y": 192,
+      "seed": 2026159899,
+      "character": "METAL",
+      "params": {
+        "boost": 0.45,
+        "comp": 0.02
+      }
+    },
+    {
+      "id": "out-a",
+      "type": "OUTPUT",
+      "x": 544,
+      "y": 16,
+      "seed": 2026167818,
+      "character": "METAL",
+      "params": {
+        "level": 0.74
+      },
+      "mode": "CLEAN"
+    },
+    {
+      "id": "out-b",
+      "type": "OUTPUT",
+      "x": 720,
+      "y": 192,
+      "seed": 2026175737,
+      "character": "METAL",
+      "params": {
+        "level": 0.74
+      },
+      "mode": "CLEAN"
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": {
+        "module": "clock",
+        "port": "trigger"
+      },
+      "to": {
+        "module": "a",
+        "port": "trigger"
+      }
+    },
+    {
+      "id": "c2",
+      "from": {
+        "module": "curve",
+        "port": "a"
+      },
+      "to": {
+        "module": "a",
+        "port": "position"
+      }
+    },
+    {
+      "id": "c3",
+      "from": {
+        "module": "curve",
+        "port": "a"
+      },
+      "to": {
+        "module": "b",
+        "port": "position"
+      }
+    },
+    {
+      "id": "c4",
+      "from": {
+        "module": "curve",
+        "port": "b"
+      },
+      "to": {
+        "module": "a",
+        "port": "pitch"
+      }
+    },
+    {
+      "id": "c5",
+      "from": {
+        "module": "curve",
+        "port": "b"
+      },
+      "to": {
+        "module": "b",
+        "port": "pitch"
+      }
+    },
+    {
+      "id": "c6",
+      "from": {
+        "module": "a",
+        "port": "end"
+      },
+      "to": {
+        "module": "b",
+        "port": "trigger"
+      }
+    },
+    {
+      "id": "c7",
+      "from": {
+        "module": "a",
+        "port": "audio"
+      },
+      "to": {
+        "module": "level-a",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "c8",
+      "from": {
+        "module": "b",
+        "port": "audio"
+      },
+      "to": {
+        "module": "level-b",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "c9",
+      "from": {
+        "module": "level-a",
+        "port": "audio"
+      },
+      "to": {
+        "module": "out-a",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "c10",
+      "from": {
+        "module": "level-b",
+        "port": "audio"
+      },
+      "to": {
+        "module": "out-b",
+        "port": "audio"
+      }
+    }
+  ]
+}

@@ -1,0 +1,382 @@
+{
+  "version": 1,
+  "layout": 2,
+  "name": "A MAP OF MISSING ROOMS",
+  "bpm": 84,
+  "master": 0.68,
+  "seed": 2026120303,
+  "modules": [
+    {
+      "id": "clock",
+      "type": "PULSE",
+      "x": 16,
+      "y": 16,
+      "seed": 2026120303,
+      "character": "METAL",
+      "params": {
+        "rate": 0.5,
+        "irregular": 0
+      }
+    },
+    {
+      "id": "scene",
+      "type": "RELAY",
+      "x": 192,
+      "y": 16,
+      "seed": 2026128222,
+      "character": "METAL",
+      "params": {
+        "span": 0.1111111111111111,
+        "fade": 0.36
+      },
+      "mode": "LOOP"
+    },
+    {
+      "id": "phrase",
+      "type": "PHRASE",
+      "x": 16,
+      "y": 192,
+      "seed": 2026136141,
+      "character": "METAL",
+      "params": {
+        "rate": 0.5,
+        "variation": 0
+      },
+      "mode": "16",
+      "phrase": {
+        "steps": [
+          {
+            "pitch": 0,
+            "rest": false,
+            "length": 0.8,
+            "velocity": 0.8
+          },
+          {
+            "pitch": 5,
+            "rest": false,
+            "length": 0.8,
+            "velocity": 0.8
+          },
+          {
+            "pitch": 7,
+            "rest": false,
+            "length": 0.8,
+            "velocity": 0.8
+          },
+          {
+            "pitch": 0,
+            "rest": true,
+            "length": 0.8,
+            "velocity": 0.8
+          },
+          {
+            "pitch": -5,
+            "rest": false,
+            "length": 0.8,
+            "velocity": 0.8
+          },
+          {
+            "pitch": 3,
+            "rest": false,
+            "length": 0.8,
+            "velocity": 0.8
+          },
+          {
+            "pitch": 10,
+            "rest": false,
+            "length": 0.8,
+            "velocity": 0.8
+          },
+          {
+            "pitch": 0,
+            "rest": true,
+            "length": 0.8,
+            "velocity": 0.8
+          },
+          {
+            "pitch": 12,
+            "rest": false,
+            "length": 0.8,
+            "velocity": 0.8
+          },
+          {
+            "pitch": 7,
+            "rest": false,
+            "length": 0.8,
+            "velocity": 0.8
+          },
+          {
+            "pitch": 3,
+            "rest": false,
+            "length": 0.8,
+            "velocity": 0.8
+          },
+          {
+            "pitch": 0,
+            "rest": true,
+            "length": 0.8,
+            "velocity": 0.8
+          },
+          {
+            "pitch": -7,
+            "rest": false,
+            "length": 0.8,
+            "velocity": 0.8
+          },
+          {
+            "pitch": 5,
+            "rest": false,
+            "length": 0.8,
+            "velocity": 0.8
+          },
+          {
+            "pitch": 2,
+            "rest": false,
+            "length": 0.8,
+            "velocity": 0.8
+          },
+          {
+            "pitch": 0,
+            "rest": true,
+            "length": 0.8,
+            "velocity": 0.8
+          }
+        ]
+      }
+    },
+    {
+      "id": "a",
+      "type": "ADDRESS",
+      "x": 368,
+      "y": 16,
+      "seed": 2026144060,
+      "character": "METAL",
+      "params": {
+        "position": 0,
+        "length": 0.62
+      },
+      "sample": "builtin:glass",
+      "mode": "FWD"
+    },
+    {
+      "id": "b",
+      "type": "ADDRESS",
+      "x": 368,
+      "y": 192,
+      "seed": 2026151979,
+      "character": "METAL",
+      "params": {
+        "position": 1,
+        "length": 0.67
+      },
+      "sample": "builtin:wire",
+      "mode": "REV"
+    },
+    {
+      "id": "mirror",
+      "type": "LEVER",
+      "x": 192,
+      "y": 192,
+      "seed": 2026159898,
+      "character": "METAL",
+      "params": {
+        "gain": 0.25,
+        "offset": 0.5
+      },
+      "mode": "SCALE"
+    },
+    {
+      "id": "level-a",
+      "type": "LEVEL",
+      "x": 544,
+      "y": 16,
+      "seed": 2026167817,
+      "character": "METAL",
+      "params": {
+        "boost": 0.56,
+        "comp": 0.04
+      }
+    },
+    {
+      "id": "level-b",
+      "type": "LEVEL",
+      "x": 544,
+      "y": 192,
+      "seed": 2026175736,
+      "character": "METAL",
+      "params": {
+        "boost": 0.61,
+        "comp": 0.04
+      }
+    },
+    {
+      "id": "out-a",
+      "type": "OUTPUT",
+      "x": 720,
+      "y": 16,
+      "seed": 2026183655,
+      "character": "METAL",
+      "params": {
+        "level": 0.75
+      },
+      "mode": "CLEAN"
+    },
+    {
+      "id": "out-b",
+      "type": "OUTPUT",
+      "x": 720,
+      "y": 192,
+      "seed": 2026191574,
+      "character": "METAL",
+      "params": {
+        "level": 0.7
+      },
+      "mode": "CLEAN"
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": {
+        "module": "clock",
+        "port": "trigger"
+      },
+      "to": {
+        "module": "scene",
+        "port": "clock"
+      }
+    },
+    {
+      "id": "c2",
+      "from": {
+        "module": "clock",
+        "port": "trigger"
+      },
+      "to": {
+        "module": "phrase",
+        "port": "clock"
+      }
+    },
+    {
+      "id": "c3",
+      "from": {
+        "module": "scene",
+        "port": "stage"
+      },
+      "to": {
+        "module": "a",
+        "port": "position"
+      }
+    },
+    {
+      "id": "c4",
+      "from": {
+        "module": "scene",
+        "port": "stage"
+      },
+      "to": {
+        "module": "mirror",
+        "port": "a"
+      }
+    },
+    {
+      "id": "c5",
+      "from": {
+        "module": "mirror",
+        "port": "value"
+      },
+      "to": {
+        "module": "b",
+        "port": "position"
+      }
+    },
+    {
+      "id": "c6",
+      "from": {
+        "module": "phrase",
+        "port": "gate"
+      },
+      "to": {
+        "module": "a",
+        "port": "trigger"
+      }
+    },
+    {
+      "id": "c7",
+      "from": {
+        "module": "phrase",
+        "port": "pitch"
+      },
+      "to": {
+        "module": "a",
+        "port": "pitch"
+      }
+    },
+    {
+      "id": "c8",
+      "from": {
+        "module": "scene",
+        "port": "change"
+      },
+      "to": {
+        "module": "b",
+        "port": "trigger"
+      }
+    },
+    {
+      "id": "c9",
+      "from": {
+        "module": "phrase",
+        "port": "pitch"
+      },
+      "to": {
+        "module": "b",
+        "port": "pitch"
+      }
+    },
+    {
+      "id": "c10",
+      "from": {
+        "module": "a",
+        "port": "audio"
+      },
+      "to": {
+        "module": "level-a",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "c11",
+      "from": {
+        "module": "b",
+        "port": "audio"
+      },
+      "to": {
+        "module": "level-b",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "c12",
+      "from": {
+        "module": "level-a",
+        "port": "audio"
+      },
+      "to": {
+        "module": "out-a",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "c13",
+      "from": {
+        "module": "level-b",
+        "port": "audio"
+      },
+      "to": {
+        "module": "out-b",
+        "port": "audio"
+      }
+    }
+  ]
+}

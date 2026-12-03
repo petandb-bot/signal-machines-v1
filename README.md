@@ -4,7 +4,7 @@
 
 A tiny modular playground for sound, chance and happy accidents.
 
-83 small machines. 28 starting patches. Connect sound, time, memory and chance in a browser.
+84 small machines. 28 starting patches. Connect sound, time, memory and chance in a browser.
 
 [Open Signal Machines](https://petandb-bot.github.io/signal-machines-v1/)
 
@@ -13,7 +13,7 @@ A tiny modular playground for sound, chance and happy accidents.
 - Choose a preset and press **▶**. Start with **The Same Distance**, **Pixel Dust**, **Open Agreements** or **Soft Circuit**.
 - Tap a chip to edit; use **+** to add a module. Tap an output, then an input to connect. Drag chips or the background; pinch to zoom.
 - The Patch menu includes **Module help**, **Snapshots**, **Save JSON**, **Load JSON**, and **Visuals: quiet**.
-- FOUND and CUTS explore recorded sounds; LOOP records and reuses audio. WAV, PCM AIFF and browser-decodable formats such as MP3/M4A are supported.
+- FOUND and CUTS explore recorded sounds; ADDRESS performs explicit regions; LOOP records and reuses audio. WAV, PCM AIFF and browser-decodable formats such as MP3/M4A are supported.
 - MASTER records stereo WAV/AIFF (up to 10 min, 128 MiB). STEMS records 2–4 independent OUTPUTs as 24-bit WAVs (up to 5 min, 384 MiB total; higher sample rates can shorten these limits).
 
 ## Presets
@@ -59,3 +59,7 @@ Six families of modeled non-musical voltage fragments, sixteen frames each: PHLO
 ## RELAY & LEVER
 
 RELAY changes four scenes on counted or immediate events, with three smoothly transitioning CV outputs. LEVER scales, offsets, combines and inverts control voltages; a hysteretic CROSS output marks rising zero crossings. See [Phase 2 studies](docs/RELAY_LEVER.md). Existing patches and the 28 menu choices are unchanged.
+
+## ADDRESS
+
+A sample player with explicit position, length and pitch. Trigger a fixed region, forwards or backwards, with no autonomous selection. Uses the shared sample library and the existing four-sample-module limit. See [Phase 3 notes](docs/ADDRESS.md) and [optional studies](presets/research/address/).
