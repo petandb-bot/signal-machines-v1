@@ -1,0 +1,515 @@
+{
+  "version": 1,
+  "layout": 2,
+  "name": "THE ROOM CHANGES ITS RULES",
+  "bpm": 84,
+  "master": 0.64,
+  "seed": 2026120301,
+  "modules": [
+    {
+      "id": "clock",
+      "type": "PULSE",
+      "x": 16,
+      "y": 16,
+      "seed": 2026120301,
+      "character": "METAL",
+      "params": {
+        "rate": 0.5,
+        "irregular": 0
+      }
+    },
+    {
+      "id": "relay",
+      "type": "RELAY",
+      "x": 192,
+      "y": 16,
+      "seed": 2026128220,
+      "character": "METAL",
+      "params": {
+        "span": 0.23809523809523808,
+        "fade": 0.43
+      },
+      "mode": "LOOP"
+    },
+    {
+      "id": "weight",
+      "type": "LEVER",
+      "x": 368,
+      "y": 16,
+      "seed": 2026136139,
+      "character": "METAL",
+      "params": {
+        "gain": 0.075,
+        "offset": 0.95
+      },
+      "mode": "SCALE"
+    },
+    {
+      "id": "phrase",
+      "type": "PHRASE",
+      "x": 16,
+      "y": 192,
+      "seed": 2026144058,
+      "character": "METAL",
+      "params": {
+        "rate": 0.6666666666666666,
+        "variation": 0
+      },
+      "mode": "16",
+      "phrase": {
+        "steps": [
+          {
+            "pitch": 0,
+            "rest": false,
+            "length": 0.65,
+            "velocity": 0.77
+          },
+          {
+            "pitch": 3,
+            "rest": false,
+            "length": 0.65,
+            "velocity": 0.77
+          },
+          {
+            "pitch": 0,
+            "rest": true,
+            "length": 0.65,
+            "velocity": 0.77
+          },
+          {
+            "pitch": 7,
+            "rest": false,
+            "length": 0.9,
+            "velocity": 0.77
+          },
+          {
+            "pitch": 10,
+            "rest": false,
+            "length": 0.65,
+            "velocity": 0.77
+          },
+          {
+            "pitch": 0,
+            "rest": true,
+            "length": 0.65,
+            "velocity": 0.77
+          },
+          {
+            "pitch": 7,
+            "rest": false,
+            "length": 0.65,
+            "velocity": 0.77
+          },
+          {
+            "pitch": 3,
+            "rest": false,
+            "length": 0.9,
+            "velocity": 0.77
+          },
+          {
+            "pitch": 0,
+            "rest": false,
+            "length": 0.65,
+            "velocity": 0.77
+          },
+          {
+            "pitch": 0,
+            "rest": true,
+            "length": 0.65,
+            "velocity": 0.77
+          },
+          {
+            "pitch": -2,
+            "rest": false,
+            "length": 0.65,
+            "velocity": 0.77
+          },
+          {
+            "pitch": 5,
+            "rest": false,
+            "length": 0.9,
+            "velocity": 0.77
+          },
+          {
+            "pitch": 0,
+            "rest": true,
+            "length": 0.65,
+            "velocity": 0.77
+          },
+          {
+            "pitch": 3,
+            "rest": false,
+            "length": 0.65,
+            "velocity": 0.77
+          },
+          {
+            "pitch": 7,
+            "rest": false,
+            "length": 0.65,
+            "velocity": 0.77
+          },
+          {
+            "pitch": 0,
+            "rest": true,
+            "length": 0.9,
+            "velocity": 0.77
+          }
+        ]
+      }
+    },
+    {
+      "id": "osc",
+      "type": "SPECIMEN",
+      "x": 192,
+      "y": 192,
+      "seed": 2026151977,
+      "character": "METAL",
+      "params": {
+        "tune": 0.42,
+        "scan": 0.35
+      },
+      "mode": "PHLOEM"
+    },
+    {
+      "id": "gate",
+      "type": "LPG",
+      "x": 368,
+      "y": 192,
+      "seed": 2026159896,
+      "character": "METAL",
+      "params": {
+        "bite": 0.62,
+        "decay": 0.75
+      }
+    },
+    {
+      "id": "mix1",
+      "type": "VCA",
+      "x": 544,
+      "y": 192,
+      "seed": 2026167815,
+      "character": "METAL",
+      "params": {
+        "level": 0.82,
+        "blend": 0
+      }
+    },
+    {
+      "id": "out1",
+      "type": "OUTPUT",
+      "x": 720,
+      "y": 192,
+      "seed": 2026175734,
+      "character": "METAL",
+      "params": {
+        "level": 0.73
+      },
+      "mode": "CLEAN"
+    },
+    {
+      "id": "phrase2",
+      "type": "PHRASE",
+      "x": 16,
+      "y": 368,
+      "seed": 2026183653,
+      "character": "METAL",
+      "params": {
+        "rate": 0.3333333333333333,
+        "variation": 0.08
+      },
+      "mode": "8",
+      "phrase": {
+        "steps": [
+          {
+            "pitch": -12,
+            "rest": false,
+            "length": 0.65,
+            "velocity": 0.7
+          },
+          {
+            "pitch": 0,
+            "rest": true,
+            "length": 0.65,
+            "velocity": 0.7
+          },
+          {
+            "pitch": -5,
+            "rest": false,
+            "length": 0.65,
+            "velocity": 0.7
+          },
+          {
+            "pitch": 0,
+            "rest": true,
+            "length": 0.9,
+            "velocity": 0.7
+          },
+          {
+            "pitch": -2,
+            "rest": false,
+            "length": 0.65,
+            "velocity": 0.7
+          },
+          {
+            "pitch": -9,
+            "rest": false,
+            "length": 0.65,
+            "velocity": 0.7
+          },
+          {
+            "pitch": 0,
+            "rest": true,
+            "length": 0.65,
+            "velocity": 0.7
+          },
+          {
+            "pitch": -7,
+            "rest": false,
+            "length": 0.9,
+            "velocity": 0.7
+          },
+          {
+            "pitch": -12,
+            "rest": false,
+            "length": 0.65,
+            "velocity": 0.7
+          },
+          {
+            "pitch": 0,
+            "rest": true,
+            "length": 0.65,
+            "velocity": 0.7
+          },
+          {
+            "pitch": -5,
+            "rest": false,
+            "length": 0.65,
+            "velocity": 0.7
+          },
+          {
+            "pitch": 0,
+            "rest": true,
+            "length": 0.9,
+            "velocity": 0.7
+          },
+          {
+            "pitch": -2,
+            "rest": false,
+            "length": 0.65,
+            "velocity": 0.7
+          },
+          {
+            "pitch": -9,
+            "rest": false,
+            "length": 0.65,
+            "velocity": 0.7
+          },
+          {
+            "pitch": 0,
+            "rest": true,
+            "length": 0.65,
+            "velocity": 0.7
+          },
+          {
+            "pitch": -7,
+            "rest": false,
+            "length": 0.9,
+            "velocity": 0.7
+          }
+        ]
+      }
+    },
+    {
+      "id": "metal",
+      "type": "ALLOY",
+      "x": 192,
+      "y": 368,
+      "seed": 2026191572,
+      "character": "METAL",
+      "params": {
+        "body": 0.58,
+        "tension": 0.48
+      }
+    },
+    {
+      "id": "mix2",
+      "type": "VCA",
+      "x": 544,
+      "y": 368,
+      "seed": 2026199491,
+      "character": "METAL",
+      "params": {
+        "level": 0.72,
+        "blend": 0
+      }
+    },
+    {
+      "id": "out2",
+      "type": "OUTPUT",
+      "x": 720,
+      "y": 368,
+      "seed": 2026207410,
+      "character": "METAL",
+      "params": {
+        "level": 0.72
+      },
+      "mode": "CLEAN"
+    }
+  ],
+  "connections": [
+    {
+      "id": "wire-1",
+      "from": {
+        "module": "clock",
+        "port": "trigger"
+      },
+      "to": {
+        "module": "relay",
+        "port": "clock"
+      }
+    },
+    {
+      "id": "wire-2",
+      "from": {
+        "module": "relay",
+        "port": "a"
+      },
+      "to": {
+        "module": "weight",
+        "port": "a"
+      }
+    },
+    {
+      "id": "wire-3",
+      "from": {
+        "module": "weight",
+        "port": "value"
+      },
+      "to": {
+        "module": "mix1",
+        "port": "level"
+      }
+    },
+    {
+      "id": "wire-4",
+      "from": {
+        "module": "relay",
+        "port": "b"
+      },
+      "to": {
+        "module": "mix2",
+        "port": "level"
+      }
+    },
+    {
+      "id": "wire-5",
+      "from": {
+        "module": "relay",
+        "port": "stage"
+      },
+      "to": {
+        "module": "osc",
+        "port": "scan"
+      }
+    },
+    {
+      "id": "wire-6",
+      "from": {
+        "module": "phrase",
+        "port": "pitch"
+      },
+      "to": {
+        "module": "osc",
+        "port": "pitch"
+      }
+    },
+    {
+      "id": "wire-7",
+      "from": {
+        "module": "osc",
+        "port": "audio"
+      },
+      "to": {
+        "module": "gate",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-8",
+      "from": {
+        "module": "phrase",
+        "port": "open"
+      },
+      "to": {
+        "module": "gate",
+        "port": "open"
+      }
+    },
+    {
+      "id": "wire-9",
+      "from": {
+        "module": "gate",
+        "port": "audio"
+      },
+      "to": {
+        "module": "mix1",
+        "port": "a"
+      }
+    },
+    {
+      "id": "wire-10",
+      "from": {
+        "module": "mix1",
+        "port": "audio"
+      },
+      "to": {
+        "module": "out1",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-11",
+      "from": {
+        "module": "phrase2",
+        "port": "pitch"
+      },
+      "to": {
+        "module": "metal",
+        "port": "pitch"
+      }
+    },
+    {
+      "id": "wire-12",
+      "from": {
+        "module": "phrase2",
+        "port": "gate"
+      },
+      "to": {
+        "module": "metal",
+        "port": "trigger"
+      }
+    },
+    {
+      "id": "wire-13",
+      "from": {
+        "module": "metal",
+        "port": "audio"
+      },
+      "to": {
+        "module": "mix2",
+        "port": "a"
+      }
+    },
+    {
+      "id": "wire-14",
+      "from": {
+        "module": "mix2",
+        "port": "audio"
+      },
+      "to": {
+        "module": "out2",
+        "port": "audio"
+      }
+    }
+  ]
+}

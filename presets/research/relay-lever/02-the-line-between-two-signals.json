@@ -1,0 +1,325 @@
+{
+  "version": 1,
+  "layout": 2,
+  "name": "THE LINE BETWEEN TWO SIGNALS",
+  "bpm": 72,
+  "master": 0.64,
+  "seed": 2026120302,
+  "modules": [
+    {
+      "id": "curve",
+      "type": "CURVE",
+      "x": 16,
+      "y": 16,
+      "seed": 2026120302,
+      "character": "METAL",
+      "params": {
+        "duration": 0.56,
+        "sync": 0,
+        "steps": 0
+      },
+      "mode": "LOOP",
+      "curve": {
+        "lanes": [
+          {
+            "points": [
+              {
+                "t": 0,
+                "v": -0.85
+              },
+              {
+                "t": 0.16,
+                "v": 0.8
+              },
+              {
+                "t": 0.45,
+                "v": 0.5
+              },
+              {
+                "t": 0.62,
+                "v": -0.9
+              },
+              {
+                "t": 0.84,
+                "v": 0.3
+              },
+              {
+                "t": 1,
+                "v": -0.85
+              }
+            ]
+          },
+          {
+            "points": [
+              {
+                "t": 0,
+                "v": 0.75
+              },
+              {
+                "t": 0.3,
+                "v": -0.85
+              },
+              {
+                "t": 0.52,
+                "v": 0.6
+              },
+              {
+                "t": 0.76,
+                "v": 0.9
+              },
+              {
+                "t": 1,
+                "v": 0.75
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "lever",
+      "type": "LEVER",
+      "x": 192,
+      "y": 16,
+      "seed": 2026128221,
+      "character": "METAL",
+      "params": {
+        "gain": 0.8,
+        "offset": 0.5
+      },
+      "mode": "PRODUCT"
+    },
+    {
+      "id": "pitch",
+      "type": "QUANTIZE",
+      "x": 368,
+      "y": 16,
+      "seed": 2026136140,
+      "character": "METAL",
+      "params": {
+        "span": 0.65,
+        "pull": 0.9
+      },
+      "mode": "FRICTION"
+    },
+    {
+      "id": "reson",
+      "type": "RESON",
+      "x": 544,
+      "y": 16,
+      "seed": 2026144059,
+      "character": "METAL",
+      "params": {
+        "material": 0.56,
+        "decay": 0.6
+      }
+    },
+    {
+      "id": "out1",
+      "type": "OUTPUT",
+      "x": 720,
+      "y": 16,
+      "seed": 2026151978,
+      "character": "METAL",
+      "params": {
+        "level": 0.76
+      },
+      "mode": "CLEAN"
+    },
+    {
+      "id": "spec",
+      "type": "SPECIMEN",
+      "x": 192,
+      "y": 192,
+      "seed": 2026159897,
+      "character": "METAL",
+      "params": {
+        "tune": 0.43,
+        "scan": 0.5
+      },
+      "mode": "ELECTROLYTE"
+    },
+    {
+      "id": "filter",
+      "type": "FILTER",
+      "x": 368,
+      "y": 192,
+      "seed": 2026167816,
+      "character": "METAL",
+      "params": {
+        "cutoff": 0.48,
+        "resonance": 0.34
+      },
+      "mode": "BAND"
+    },
+    {
+      "id": "orbit",
+      "type": "ORBIT",
+      "x": 544,
+      "y": 192,
+      "seed": 2026175735,
+      "character": "METAL",
+      "params": {
+        "rate": 0.28,
+        "depth": 0.62
+      }
+    },
+    {
+      "id": "out2",
+      "type": "OUTPUT",
+      "x": 720,
+      "y": 192,
+      "seed": 2026183654,
+      "character": "METAL",
+      "params": {
+        "level": 0.66
+      },
+      "mode": "CLEAN"
+    }
+  ],
+  "connections": [
+    {
+      "id": "wire-1",
+      "from": {
+        "module": "curve",
+        "port": "a"
+      },
+      "to": {
+        "module": "lever",
+        "port": "a"
+      }
+    },
+    {
+      "id": "wire-2",
+      "from": {
+        "module": "curve",
+        "port": "b"
+      },
+      "to": {
+        "module": "lever",
+        "port": "b"
+      }
+    },
+    {
+      "id": "wire-3",
+      "from": {
+        "module": "lever",
+        "port": "value"
+      },
+      "to": {
+        "module": "pitch",
+        "port": "cv"
+      }
+    },
+    {
+      "id": "wire-4",
+      "from": {
+        "module": "pitch",
+        "port": "cv"
+      },
+      "to": {
+        "module": "reson",
+        "port": "pitch"
+      }
+    },
+    {
+      "id": "wire-5",
+      "from": {
+        "module": "lever",
+        "port": "cross"
+      },
+      "to": {
+        "module": "reson",
+        "port": "trigger"
+      }
+    },
+    {
+      "id": "wire-6",
+      "from": {
+        "module": "reson",
+        "port": "audio"
+      },
+      "to": {
+        "module": "out1",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-7",
+      "from": {
+        "module": "lever",
+        "port": "value"
+      },
+      "to": {
+        "module": "spec",
+        "port": "pitch"
+      }
+    },
+    {
+      "id": "wire-8",
+      "from": {
+        "module": "lever",
+        "port": "inverse"
+      },
+      "to": {
+        "module": "spec",
+        "port": "scan"
+      }
+    },
+    {
+      "id": "wire-9",
+      "from": {
+        "module": "spec",
+        "port": "audio"
+      },
+      "to": {
+        "module": "filter",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-10",
+      "from": {
+        "module": "lever",
+        "port": "inverse"
+      },
+      "to": {
+        "module": "filter",
+        "port": "cutoff"
+      }
+    },
+    {
+      "id": "wire-11",
+      "from": {
+        "module": "lever",
+        "port": "value"
+      },
+      "to": {
+        "module": "orbit",
+        "port": "position"
+      }
+    },
+    {
+      "id": "wire-12",
+      "from": {
+        "module": "filter",
+        "port": "audio"
+      },
+      "to": {
+        "module": "orbit",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "wire-13",
+      "from": {
+        "module": "orbit",
+        "port": "audio"
+      },
+      "to": {
+        "module": "out2",
+        "port": "audio"
+      }
+    }
+  ]
+}

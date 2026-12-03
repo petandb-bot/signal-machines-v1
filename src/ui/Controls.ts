@@ -1,3 +1,5 @@
+import {relaySpan,relayFadeSeconds} from '../audio/modules/Relay';
+import {leverGain,leverOffset} from '../audio/modules/Lever';
 import {crushBits} from '../audio/modules/Crush';
 import {slewSeconds,recoverySeconds,LOGIC_RATIO_LABELS} from '../audio/ControlMath';
 import {tunedHz,shiftedHz} from '../audio/ToneMath';
@@ -10,6 +12,10 @@ export function button(text: string, title: string, action: () => void, classNam
   const el = element('button', className, text); el.type = 'button'; el.title = title; el.setAttribute('aria-label',title); el.addEventListener('click',action); return el;
 }
 export function formatParameter(module: ModuleState, id: string, value: number) {
+  if(module.type==='RELAY'&&id==='span')return `${relaySpan(value)} events`;
+  if(module.type==='RELAY'&&id==='fade')return `${relayFadeSeconds(value).toFixed(2)} s`;
+  if(module.type==='LEVER'&&id==='gain')return `${leverGain(value).toFixed(2)}×`;
+  if(module.type==='LEVER'&&id==='offset')return `${leverOffset(value).toFixed(2)}`;
   if(module.type==='LEVEL'&&id==='boost'){const db=-12+36*value;return `${db>0?'+':''}${db.toFixed(1)} dB`;}
   if((module.type==='OPERATOR'||module.type==='CHIP'||module.type==='OSC'||module.type==='COMB'||module.type==='PRISM'||module.type==='FERAL'||module.type==='FORMANT')&&id==='tune')return `${(module.wide?tunedHz(value,0,true).toFixed(tunedHz(value,0,true)<10?2:0):Math.round(tunedHz(value)))} Hz`;
   if(module.type==='ORBIT'&&id==='rate')return `${(.01*Math.pow(400,value)).toFixed(2)} Hz`;
