@@ -6,7 +6,7 @@ import type {ModuleState,PhraseData} from '../../graph/types';
 export class Phrase extends DSPModule{
   private data:PhraseData;
   private step=-1;private clockHigh=false;private resetHigh=false;
-  private remaining=0;private period=1;private lastTick=-1;private until=0;private pitch=0;private velocity=0;
+  private remaining=0;private period=0;private lastTick=-1;private until=0;private pitch=0;private velocity=0;
   constructor(...args:ConstructorParameters<typeof DSPModule>){super(...args);this.data=this.state.phrase??defaultPhrase();}
   override update(state:ModuleState){super.update(state);this.data=state.phrase??defaultPhrase();}
   process(sample:number,bpm:number){
@@ -15,8 +15,15 @@ export class Phrase extends DSPModule{
     this.outputL[1]=this.outputR[1]=0;
     const fire=this.inputConnected[0]?clock&&!this.clockHigh:this.remaining<=0;this.clockHigh=clock;
     if(fire){
-      if(this.inputConnected[0]){if(this.lastTick>=0)this.period=Math.max(1,sample-this.lastTick);}
-      else{const n=Math.min(6,Math.round(this.parameters[0]*6));this.period=this.sampleRate*60/Math.max(20,bpm)/CLOCK_RATIOS[n];this.remaining+=this.period;}
+      const external=!!this.inputConnected[0];
+      if(external&&this.lastTick>=0)this.period=Math.max(1,sample-this.lastTick);
+      else if(!external||this.period===0){
+        // 初回は BPM と RATE から推定し、次の外部クロックで実測周期に切り替える。
+        // RESET 後は直前の有効な周期を保持し、最初の音符も十分な長さにする。
+        const n=Math.min(6,Math.round(this.parameters[0]*6));
+        this.period=this.sampleRate*60/Math.max(20,bpm)/CLOCK_RATIOS[n];
+      }
+      if(!external)this.remaining+=this.period;
       this.lastTick=sample;this.step=(this.step+1)%(this.selectedMode==='8'?8:16);
       const note=this.data.steps[this.step],deviation=this.parameters[1];
       let pitch=note.pitch,rest=note.rest;
