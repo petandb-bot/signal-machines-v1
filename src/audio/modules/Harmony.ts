@@ -19,7 +19,30 @@ export class Harmony extends DSPModule{
         const distance=Math.abs(candidate-anchor)+Math.abs(candidate-raw)*.07;
         if(distance<cost){cost=distance;best=candidate;}
       }
+      // 従来の近接声部進行を優先し、後続声部の置き場がないときだけ全体を再探索する。
+      if(cost===Infinity){this.chooseOrderedVoices(root,intervals);return;}
       this.target[i]=best;
+    }
+  }
+  private chooseOrderedVoices(root:number,intervals:readonly number[]){
+    // 有効なコードの原位置は常に範囲内。最小移動量の昇順4声を探す。
+    // この探索はコード変更時の例外経路のみで、毎サンプルの処理には入らない。
+    const r0=root+intervals[0],r1=root+intervals[1],r2=root+intervals[2],r3=root+intervals[3];
+    const distance=(voice:number,n:number,raw:number)=>Math.abs(n-(this.ready?this.previous[voice]:raw))+Math.abs(n-raw)*.07;
+    let best=Infinity;
+    for(let a=r0-24;a<=r0+24;a+=12){
+      if(a< -24||a>24)continue;
+      for(let b=r1-24;b<=r1+24;b+=12){
+        if(b<=a||b>24)continue;
+        for(let c=r2-24;c<=r2+24;c+=12){
+          if(c<=b||c>24)continue;
+          for(let d=r3-24;d<=r3+24;d+=12){
+            if(d<=c||d>24)continue;
+            const cost=distance(0,a,r0)+distance(1,b,r1)+distance(2,c,r2)+distance(3,d,r3);
+            if(cost<best){best=cost;this.target[0]=a;this.target[1]=b;this.target[2]=c;this.target[3]=d;}
+          }
+        }
+      }
     }
   }
   process(sample:number,bpm:number){
