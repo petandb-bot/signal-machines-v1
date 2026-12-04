@@ -116,8 +116,8 @@ describe('DOM patch interactions (not browser/audio integration)',()=>{
     expect(document.querySelector('#app')!.classList.contains('editor-visible')).toBe(false);
 
   });
-  it('exposes 84 grouped modules, twenty preserved and eight featured presets',()=>{
-    expect(document.querySelectorAll('.library-module')).toHaveLength(84);expect(document.querySelector('.brand-name')).toBeNull();expect(document.querySelectorAll('.preset-select option')).toHaveLength(29);expect([...document.querySelectorAll('.preset-select optgroup')].map(g=>g.getAttribute('label'))).toEqual(['Start here','Memory & behavior','Rhythm & fracture','Samples & material','Tone & space']);
+  it('exposes 85 grouped modules, twenty preserved and eight featured presets',()=>{
+    expect(document.querySelectorAll('.library-module')).toHaveLength(85);expect(document.querySelector('.brand-name')).toBeNull();expect(document.querySelectorAll('.preset-select option')).toHaveLength(29);expect([...document.querySelectorAll('.preset-select optgroup')].map(g=>g.getAttribute('label'))).toEqual(['Start here','Memory & behavior','Rhythm & fracture','Samples & material','Tone & space']);
     const selector=document.querySelector<HTMLSelectElement>('.preset-select')!;
     for(const entry of PLAYABLE_PRESETS){selector.value=entry.id;selector.dispatchEvent(new Event('change'));expect(app.store.patch).toEqual(entry.create());}
   });
@@ -219,7 +219,7 @@ describe('DOM patch interactions (not browser/audio integration)',()=>{
   });
 
   it('groups every library choice exactly once without adding search or favourites',()=>{
-    const sections=[...document.querySelectorAll('.library-section')];expect(sections.map(s=>s.querySelector('h3')!.textContent)).toEqual(['Sources','Clocks & patterns','Motion & control','Tone & damage','Space & memory','Routing & output']);const choices=[...document.querySelectorAll('.library-module')].map(b=>b.getAttribute('aria-label'));expect(new Set(choices).size).toBe(84);expect(document.querySelector('.library input')).toBeNull();expect(sections[3].querySelector('[aria-label="Add FUZZ module"]')).not.toBeNull();
+    const sections=[...document.querySelectorAll('.library-section')];expect(sections.map(s=>s.querySelector('h3')!.textContent)).toEqual(['Sources','Clocks & patterns','Motion & control','Tone & damage','Space & memory','Routing & output']);const choices=[...document.querySelectorAll('.library-module')].map(b=>b.getAttribute('aria-label'));expect(new Set(choices).size).toBe(85);expect(document.querySelector('.library input')).toBeNull();expect(sections[3].querySelector('[aria-label="Add FUZZ module"]')).not.toBeNull();
   });
   it('captures a TOUCH path, preserves it with bypass in a snapshot, cancels incomplete strokes and clears explicitly',()=>{
     document.querySelector<HTMLButtonElement>('[aria-label="Add FUZZ module"]')!.click();const fuzz=app.store.selectedModule!;document.querySelector<HTMLElement>(`.module-card[data-module="${fuzz}"]`)!.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));document.querySelector<HTMLButtonElement>('[aria-label="FUZZ bypass"]')!.click();expect(app.store.patch.modules.find(m=>m.id===fuzz)!.bypass).toBe(true);
@@ -393,4 +393,20 @@ describe('ADDRESS editor and shared sample capacity',()=>{
     expect(app.store.patch.modules.filter(m=>['ADDRESS','FOUND','CUTS'].includes(m.type))).toHaveLength(4);
     expect(document.querySelector('.toast')!.textContent).toContain('at most 4 sample');
   });
+});
+
+describe('RECURRENCE editor',()=>{
+ it('shows compact label, two controls, three modes and manual memory controls',()=>{
+  document.querySelector<HTMLButtonElement>('[aria-label="Add RECURRENCE module"]')!.click();
+  const id=app.store.selectedModule!;
+  document.querySelector<HTMLElement>(`.module-card[data-module="${id}"]`)!.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true}));
+  expect(compactModuleLabel('RECURRENCE')).toBe('RECUR');
+  expect(document.querySelectorAll('.editor-controls input[type=range]')).toHaveLength(2);
+  expect(document.querySelector('[aria-label="Capture a new recurrence fragment"]')).not.toBeNull();
+  expect(document.querySelector('[aria-label="Clear recurrence memory"]')).not.toBeNull();
+  document.querySelector<HTMLButtonElement>('[aria-label="RECURRENCE SCATTER mode"]')!.click();
+  const p=structuredClone(app.store.patch),snap=app.snapshots.storage.capture(p,'Recurrence');
+  expect(p.modules.find(m=>m.id===id)!.mode).toBe('SCATTER');
+  app.store.replace(app.snapshots.storage.recall(snap,p));expect(app.store.patch).toEqual(p);
+ });
 });

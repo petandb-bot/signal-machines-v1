@@ -127,6 +127,17 @@ export function drawModule(g:p5.Graphics,type:ModuleType,t?:ModuleTelemetry,live
     g.fill(color);wave(g,t,75,80,4,2);
   }else if(type==='NERVE'){
     g.fill(INK.purple);for(let y=12;y<70;y+=4){point(g,18,y,2);point(g,85,y,2);}for(let i=0;i<16;i++){g.fill(i/16<t.a?color:INK.grid);g.rect(26,65-i*3,23,2);g.fill(i/16<t.b?INK.amber:INK.grid);g.rect(59,65-i*3,18,2);}g.fill(color);const reach=3+clamp(t.envelope,0,1)*21;for(let j=0;j<8;j++){const angle=j*Math.PI/4;point(g,52+Math.cos(angle)*reach,23+Math.sin(angle)*reach,2);}g.fill(INK.cyan);g.rect(8,76,Math.round(clamp(t.phase,0,1)*87),2);
+  }else if(type==='RECURRENCE'){
+    const generation=Math.max(0,Math.floor(t.bands?.[0]??0)),capture=t.b>.24&&t.b<.75,playing=t.b>=.75;
+    const phase=clamp(t.phase,0,1),morph=clamp(t.bands?.[1]??0,0,1);
+    for(let i=0;i<16;i++){
+      const angle=i*Math.PI/8-Math.PI/2,x=52+Math.cos(angle)*29,y=36+Math.sin(angle)*25;
+      g.fill(i===Math.min(15,Math.floor(phase*16))&&(capture||playing)?color:INK.grid);point(g,x-2,y-2,5);
+    }
+    g.fill(color);wave(g,t,36,37,15,2);
+    g.fill(capture?INK.amber:INK.cyan);g.rect(7,65,1+Math.round(phase*89),3);
+    for(let i=0;i<16;i++){g.fill(playing&&i<Math.min(16,generation)?color:INK.green);g.rect(7+i*5.7,73,3,3);}
+    g.fill(INK.purple);point(g,7+89*morph,7,3);
   }else if(type==='ADDRESS'){
     const peaks=t.curve??[];
     g.fill(INK.cyan);
