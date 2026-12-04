@@ -1,0 +1,246 @@
+{
+  "version": 1,
+  "layout": 2,
+  "name": "THE THINGS THAT COME BACK WRONG",
+  "bpm": 78,
+  "master": 0.67,
+  "seed": 2026120401,
+  "modules": [
+    {
+      "id": "clock",
+      "type": "PULSE",
+      "x": 16,
+      "y": 16,
+      "seed": 2026120401,
+      "character": "METAL",
+      "params": {
+        "rate": 0,
+        "irregular": 0
+      }
+    },
+    {
+      "id": "scene",
+      "type": "RELAY",
+      "x": 192,
+      "y": 16,
+      "seed": 2026128320,
+      "character": "METAL",
+      "params": {
+        "span": 0.031746031746031744,
+        "fade": 0.22
+      },
+      "mode": "PINGPONG"
+    },
+    {
+      "id": "material",
+      "type": "ADDRESS",
+      "x": 368,
+      "y": 16,
+      "seed": 2026136239,
+      "character": "METAL",
+      "params": {
+        "position": 0,
+        "length": 0.7
+      },
+      "sample": "builtin:wire",
+      "mode": "FWD"
+    },
+    {
+      "id": "form",
+      "type": "LEVER",
+      "x": 368,
+      "y": 192,
+      "seed": 2026144158,
+      "character": "METAL",
+      "params": {
+        "gain": 0.875,
+        "offset": 0.25
+      },
+      "mode": "SCALE"
+    },
+    {
+      "id": "recur",
+      "type": "RECURRENCE",
+      "x": 544,
+      "y": 192,
+      "seed": 2026152077,
+      "character": "METAL",
+      "params": {
+        "span": 0.67,
+        "return": 0.93
+      },
+      "mode": "SCATTER"
+    },
+    {
+      "id": "level-a",
+      "type": "LEVEL",
+      "x": 544,
+      "y": 16,
+      "seed": 2026159996,
+      "character": "METAL",
+      "params": {
+        "boost": 0.61,
+        "comp": 0.06
+      }
+    },
+    {
+      "id": "level-b",
+      "type": "LEVEL",
+      "x": 720,
+      "y": 192,
+      "seed": 2026167915,
+      "character": "METAL",
+      "params": {
+        "boost": 0.68,
+        "comp": 0.08
+      }
+    },
+    {
+      "id": "out-a",
+      "type": "OUTPUT",
+      "x": 720,
+      "y": 16,
+      "seed": 2026175834,
+      "character": "METAL",
+      "params": {
+        "level": 0.74
+      },
+      "mode": "CLEAN"
+    },
+    {
+      "id": "out-b",
+      "type": "OUTPUT",
+      "x": 896,
+      "y": 192,
+      "seed": 2026183753,
+      "character": "METAL",
+      "params": {
+        "level": 0.72
+      },
+      "mode": "CLEAN"
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": {
+        "module": "clock",
+        "port": "trigger"
+      },
+      "to": {
+        "module": "scene",
+        "port": "clock"
+      }
+    },
+    {
+      "id": "c2",
+      "from": {
+        "module": "clock",
+        "port": "trigger"
+      },
+      "to": {
+        "module": "material",
+        "port": "trigger"
+      }
+    },
+    {
+      "id": "c3",
+      "from": {
+        "module": "clock",
+        "port": "trigger"
+      },
+      "to": {
+        "module": "recur",
+        "port": "capture"
+      }
+    },
+    {
+      "id": "c4",
+      "from": {
+        "module": "scene",
+        "port": "stage"
+      },
+      "to": {
+        "module": "material",
+        "port": "position"
+      }
+    },
+    {
+      "id": "c5",
+      "from": {
+        "module": "scene",
+        "port": "stage"
+      },
+      "to": {
+        "module": "form",
+        "port": "a"
+      }
+    },
+    {
+      "id": "c6",
+      "from": {
+        "module": "form",
+        "port": "value"
+      },
+      "to": {
+        "module": "recur",
+        "port": "morph"
+      }
+    },
+    {
+      "id": "c7",
+      "from": {
+        "module": "material",
+        "port": "audio"
+      },
+      "to": {
+        "module": "level-a",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "c8",
+      "from": {
+        "module": "material",
+        "port": "audio"
+      },
+      "to": {
+        "module": "recur",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "c9",
+      "from": {
+        "module": "recur",
+        "port": "audio"
+      },
+      "to": {
+        "module": "level-b",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "c10",
+      "from": {
+        "module": "level-a",
+        "port": "audio"
+      },
+      "to": {
+        "module": "out-a",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "c11",
+      "from": {
+        "module": "level-b",
+        "port": "audio"
+      },
+      "to": {
+        "module": "out-b",
+        "port": "audio"
+      }
+    }
+  ]
+}

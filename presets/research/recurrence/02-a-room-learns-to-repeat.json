@@ -1,0 +1,379 @@
+{
+  "version": 1,
+  "layout": 2,
+  "name": "A ROOM LEARNS TO REPEAT",
+  "bpm": 72,
+  "master": 0.67,
+  "seed": 2026120402,
+  "modules": [
+    {
+      "id": "clock",
+      "type": "PULSE",
+      "x": 16,
+      "y": 16,
+      "seed": 2026120402,
+      "character": "METAL",
+      "params": {
+        "rate": 0,
+        "irregular": 0.12
+      }
+    },
+    {
+      "id": "phrase",
+      "type": "PHRASE",
+      "x": 192,
+      "y": 16,
+      "seed": 2026128321,
+      "character": "METAL",
+      "params": {
+        "rate": 0,
+        "variation": 0
+      },
+      "mode": "8",
+      "phrase": {
+        "steps": [
+          {
+            "pitch": -12,
+            "length": 0.75,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": -7,
+            "length": 0.75,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": -5,
+            "length": 0.75,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.75,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": -9,
+            "length": 0.75,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": -2,
+            "length": 0.75,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": -12,
+            "length": 0.75,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 3,
+            "length": 0.75,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": -12,
+            "length": 0.75,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.75,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 2,
+            "length": 0.75,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 7,
+            "length": 0.75,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.75,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 3,
+            "length": 0.75,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": -5,
+            "length": 0.75,
+            "velocity": 0.8,
+            "rest": false
+          },
+          {
+            "pitch": 0,
+            "length": 0.75,
+            "velocity": 0.8,
+            "rest": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "metal",
+      "type": "ALLOY",
+      "x": 368,
+      "y": 16,
+      "seed": 2026136240,
+      "character": "METAL",
+      "params": {
+        "body": 0.31,
+        "tension": 0.52
+      }
+    },
+    {
+      "id": "erosion",
+      "type": "RECURRENCE",
+      "x": 544,
+      "y": 16,
+      "seed": 2026144159,
+      "character": "METAL",
+      "params": {
+        "span": 0.58,
+        "return": 0.95
+      },
+      "mode": "ERODE"
+    },
+    {
+      "id": "counter",
+      "type": "RELAY",
+      "x": 544,
+      "y": 192,
+      "seed": 2026152078,
+      "character": "METAL",
+      "params": {
+        "span": 0.031746031746031744,
+        "fade": 0
+      },
+      "mode": "LOOP"
+    },
+    {
+      "id": "fold",
+      "type": "RECURRENCE",
+      "x": 720,
+      "y": 192,
+      "seed": 2026159997,
+      "character": "METAL",
+      "params": {
+        "span": 0.32,
+        "return": 0.94
+      },
+      "mode": "FOLD"
+    },
+    {
+      "id": "level-a",
+      "type": "LEVEL",
+      "x": 720,
+      "y": 16,
+      "seed": 2026167916,
+      "character": "METAL",
+      "params": {
+        "boost": 0.5,
+        "comp": 0.03
+      }
+    },
+    {
+      "id": "level-b",
+      "type": "LEVEL",
+      "x": 896,
+      "y": 192,
+      "seed": 2026175835,
+      "character": "METAL",
+      "params": {
+        "boost": 0.55,
+        "comp": 0.04
+      }
+    },
+    {
+      "id": "out-a",
+      "type": "OUTPUT",
+      "x": 896,
+      "y": 16,
+      "seed": 2026183754,
+      "character": "METAL",
+      "params": {
+        "level": 0.72
+      },
+      "mode": "CLEAN"
+    },
+    {
+      "id": "out-b",
+      "type": "OUTPUT",
+      "x": 1072,
+      "y": 192,
+      "seed": 2026191673,
+      "character": "METAL",
+      "params": {
+        "level": 0.74
+      },
+      "mode": "CLEAN"
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": {
+        "module": "clock",
+        "port": "trigger"
+      },
+      "to": {
+        "module": "phrase",
+        "port": "clock"
+      }
+    },
+    {
+      "id": "c2",
+      "from": {
+        "module": "phrase",
+        "port": "gate"
+      },
+      "to": {
+        "module": "metal",
+        "port": "trigger"
+      }
+    },
+    {
+      "id": "c3",
+      "from": {
+        "module": "phrase",
+        "port": "pitch"
+      },
+      "to": {
+        "module": "metal",
+        "port": "pitch"
+      }
+    },
+    {
+      "id": "c4",
+      "from": {
+        "module": "phrase",
+        "port": "gate"
+      },
+      "to": {
+        "module": "erosion",
+        "port": "capture"
+      }
+    },
+    {
+      "id": "c5",
+      "from": {
+        "module": "metal",
+        "port": "audio"
+      },
+      "to": {
+        "module": "erosion",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "c6",
+      "from": {
+        "module": "erosion",
+        "port": "turn"
+      },
+      "to": {
+        "module": "counter",
+        "port": "clock"
+      }
+    },
+    {
+      "id": "c7",
+      "from": {
+        "module": "counter",
+        "port": "change"
+      },
+      "to": {
+        "module": "fold",
+        "port": "capture"
+      }
+    },
+    {
+      "id": "c8",
+      "from": {
+        "module": "counter",
+        "port": "stage"
+      },
+      "to": {
+        "module": "fold",
+        "port": "morph"
+      }
+    },
+    {
+      "id": "c9",
+      "from": {
+        "module": "erosion",
+        "port": "audio"
+      },
+      "to": {
+        "module": "fold",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "c10",
+      "from": {
+        "module": "erosion",
+        "port": "audio"
+      },
+      "to": {
+        "module": "level-a",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "c11",
+      "from": {
+        "module": "fold",
+        "port": "audio"
+      },
+      "to": {
+        "module": "level-b",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "c12",
+      "from": {
+        "module": "level-a",
+        "port": "audio"
+      },
+      "to": {
+        "module": "out-a",
+        "port": "audio"
+      }
+    },
+    {
+      "id": "c13",
+      "from": {
+        "module": "level-b",
+        "port": "audio"
+      },
+      "to": {
+        "module": "out-b",
+        "port": "audio"
+      }
+    }
+  ]
+}

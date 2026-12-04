@@ -48,6 +48,7 @@ export class ModuleEditor {
     if(module.type==='CURVE'||module.type==='PHRASE'||module.type==='HARMONY')this.root.append(new MusicalControls(module,()=>this.store.changed('parameters')).root);
     if(BYPASS_TYPES.includes(module.type)){const toggle=button(module.bypass?'Bypassed':'Effect on',`${module.type} bypass`,()=>{if(module.bypass)delete module.bypass;else module.bypass=true;this.store.changed('parameters');toggle.textContent=module.bypass?'Bypassed':'Effect on';toggle.setAttribute('aria-pressed',String(!!module.bypass));},'bypass-button');toggle.setAttribute('aria-pressed',String(!!module.bypass));this.root.append(toggle);}
     if(module.type==='REVERSE')this.root.append(button('Flip','Toggle reverse direction (FLIP mode)',()=>this.onAction(module,'flip'),'impulse-button'));
+    if(module.type==='RECURRENCE')this.root.append(button('Capture','Capture a new recurrence fragment',()=>this.onAction(module,'capture'),'impulse-button'),button('Clear','Clear recurrence memory',()=>this.onAction(module,'clear'),'impulse-button'));
     if(module.type==='ADDRESS')this.root.append(button('Play','Play the selected sample region',()=>this.onAction(module,'play'),'impulse-button'));
     if(module.type==='JUMP')this.root.append(button('Jump now','Generate an immediate JUMP event',()=>this.onAction(module,'jump'),'impulse-button'));
     if(module.type==='PENDULUM')this.root.append(button('Kick','Kick the pendulums',()=>this.onAction(module,'kick'),'impulse-button'));

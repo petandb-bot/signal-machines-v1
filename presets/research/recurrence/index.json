@@ -1,0 +1,14 @@
+[
+  {
+    "file": "01-the-things-that-come-back-wrong.json",
+    "name": "THE THINGS THAT COME BACK WRONG",
+    "description": "An addressed recording closes into a seeded dispersion loop; scenes choose a different memory.",
+    "outputs": 2
+  },
+  {
+    "file": "02-a-room-learns-to-repeat.json",
+    "name": "A ROOM LEARNS TO REPEAT",
+    "description": "An eroding FM fragment triggers a second, shorter folded memory every three generations.",
+    "outputs": 2
+  }
+]

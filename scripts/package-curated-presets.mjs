@@ -15,7 +15,7 @@ function packageList(name,entries){
 packageList('curated',PRESETS);
 packageList('featured',PLAYABLE_PRESETS.filter(p=>!PRESETS.some(old=>old.id===p.id)));
 const researchRoot='presets/research';
-const series=['secret-mechanisms','secret-time','selective-memory','social-machines','specimen','relay-lever','address'];
+const series=['secret-mechanisms','secret-time','selective-memory','social-machines','specimen','relay-lever','address','recurrence'];
 for(const name of series){
   const source=join(researchRoot,name),target=join(publicRoot,name);
   const index=JSON.parse(readFileSync(join(source,'index.json'),'utf8'));

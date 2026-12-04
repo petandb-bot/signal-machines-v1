@@ -4,7 +4,7 @@
 
 A tiny modular playground for sound, chance and happy accidents.
 
-84 small machines. 28 starting patches. Connect sound, time, memory and chance in a browser.
+85 small machines. 28 starting patches. Connect sound, time, memory and chance in a browser.
 
 [Open Signal Machines](https://petandb-bot.github.io/signal-machines-v1/)
 
@@ -63,3 +63,7 @@ RELAY changes four scenes on counted or immediate events, with three smoothly tr
 ## ADDRESS
 
 A sample player with explicit position, length and pitch. Trigger a fixed region, forwards or backwards, with no autonomous selection. Uses the shared sample library and the existing four-sample-module limit. See [Phase 3 notes](docs/ADDRESS.md) and [optional studies](presets/research/address/).
+
+## RECURRENCE
+
+Capture a finite fragment, close the input, then listen to the generations transform themselves. Three closed-loop modes, bounded return gain, and event-accurate generation timing. See [Phase 4 notes](docs/RECURRENCE.md) and [optional studies](presets/research/recurrence/).
